@@ -2,6 +2,17 @@
 
 Nguồn: `specs/SPEC.md` + `tasks/plan.md`. Task xếp theo **phụ thuộc**, không theo độ quan trọng.
 Ký hiệu: **[P0]** bắt buộc · **[P1]** hoàn thiện · **[P2]** đánh bóng · Track **A**/**B**/**C**.
+Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
+
+## Phân công theo track (index)
+
+| Track | Người phụ trách | Task |
+|---|---|---|
+| **A — Data & Extraction** | (tên) | T1, T3, T4, T9, T11, T13 |
+| **B — Versioning Core** | (tên) | T0, T2, T5, T6, T7, T10, T12, T14, T17 |
+| **C — Demo & Benchmark** | (tên) | T8, T15, T16, T18, T19, T20, T21, T22 |
+
+> Xem chi tiết Acceptance/Verify/Files ở từng task bên dưới. Task in-đậm ⭐ = lõi ăn điểm (T6, T12).
 
 ## Ngày 1 — Nền tảng end-to-end
 
