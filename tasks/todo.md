@@ -22,7 +22,7 @@ Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
   - Acceptance: `git init`, remote `origin` = [https://github.com/rablyubvi/VistaAI.git](https://github.com/rablyubvi/VistaAI.git); `.gitignore` chứa `.env`, `.venv`, `node_modules`, `SAG/`(hoặc submodule); `.env.example` có `ANTHROPIC_API_KEY=`; push commit đầu (TOPIC.md + specs + tasks).
   - Verify: `git remote -v` đúng; `git push` thành công; `.env` KHÔNG bị track.
   - Files: `.gitignore`, `.env.example`, `README.md` (skeleton)
-- **T1 [P0][A] Dựng lại SAG trên Postgres/pgvector**
+- **T1 [P0][B] Dựng lại SAG trên Postgres/pgvector**
   - Acceptance: `docker compose up` chạy web :3000 + api :8000; ingest 1 file tiếng Việt thành công, retrieval `multi` trả chunk.
   - Verify: gọi API search trả ≥1 chunk có `source_chunk_id`; xem chunk trên web.
   - Files: `SAG/.env`, `SAG/docker-compose.yml`
