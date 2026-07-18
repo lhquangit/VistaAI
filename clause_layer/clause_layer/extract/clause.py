@@ -59,7 +59,8 @@ def extract_clauses(markdown: str, doc_slug: str) -> list[Clause]:
         if level == "clause":
             parent = f"{doc_slug}-D{article}"
         elif level == "point":
-            parent = f"{doc_slug}-D{article}-K{clause}"
+            # Điểm có thể nằm dưới Khoản, hoặc TRỰC TIẾP dưới Điều (không có Khoản)
+            parent = f"{doc_slug}-D{article}-K{clause}" if clause else f"{doc_slug}-D{article}"
         c = Clause(key, doc_slug, article, clause, point, _norm(content), parent, level)
         clauses.append(c)
         by_key[key] = c
@@ -81,7 +82,7 @@ def extract_clauses(markdown: str, doc_slug: str) -> list[Clause]:
             push("clause", cur_article, cur_clause, None, m.group(2))
             continue
         m = _RE_POINT.match(line)
-        if m and cur_article and cur_clause:
+        if m and cur_article:  # Điểm hợp lệ khi ở trong một Điều (Khoản có thể không có)
             push("point", cur_article, cur_clause, m.group(1), m.group(2))
             continue
         # dòng wrap → nối vào đơn vị hiện tại

@@ -1,0 +1,80 @@
+# Triển khai VistaAI — Compliance Gap Detection
+#   docker compose up -d --build
+# Cần .env ở gốc dự án (xem .env.example): FPT_API_KEY, MINIO_ROOT_PASSWORD.
+# SAG chạy riêng (thư mục SAG/, chỉ cần khi benchmark).
+name: vistaai
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vistaai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?đặt POSTGRES_PASSWORD trong .env}
+      POSTGRES_DB: ${POSTGRES_DB:-vistaai}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vistaai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?đặt MINIO_ROOT_PASSWORD trong .env}
+    ports:
+      - "9000:9000"     # S3 API
+      - "9001:9001"     # Console (đăng nhập xem file gốc)
+    volumes:
+      - minio-data:/data
+    restart: unless-stopped
+
+  clause_layer:
+    build:
+      context: .
+      dockerfile: clause_layer/Dockerfile
+    environment:
+      # LLM + embedding (FPT AI Inference)
+      FPT_API_KEY: ${FPT_API_KEY:?đặt FPT_API_KEY trong .env}
+      FPT_BASE_URL: ${FPT_BASE_URL:-https://mkp-api.fptcloud.com}
+      FPT_MODEL: ${FPT_MODEL:-DeepSeek-V4-Flash}
+      FPT_EMBEDDING_MODEL: ${FPT_EMBEDDING_MODEL:-Vietnamese_Embedding}
+      # Database (Postgres + pgvector) — lưu clause + embedding THẬT
+      DATABASE_URL: postgresql://${POSTGRES_USER:-vistaai}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-vistaai}
+      # Object storage (MinIO) cho tài liệu gốc
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: documents
+    volumes:
+      - ./raw_data:/app/raw_data:ro     # tài liệu nội bộ gốc (seed)
+      - ./data:/app/data:ro             # manifest + thông tư mẫu
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    ports:
+      - "8100:8100"
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+      args:
+        # Local: trình duyệt gọi thẳng clause_layer qua cổng 8100 (CORS mở). Railway: đặt URL công khai.
+        VITE_API_BASE: ${UI_API_BASE:-http://localhost:8100}
+    depends_on:
+      - clause_layer
+    ports:
+      - "8080:80"       # mở http://localhost:8080
+    restart: unless-stopped
+
+volumes:
+  pg-data:
+  minio-data:

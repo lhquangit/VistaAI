@@ -1,0 +1,33 @@
+# Build context = repo root (dùng chung cho clause_layer/ và ui/ Dockerfile).
+# Chỉ giữ những gì image cần: clause_layer/, ui/, raw_data/shb/*.md, data/.
+
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Hạ tầng / tài liệu không cần trong image
+SAG/
+benchmark/
+specs/
+tasks/
+docs/
+# md ở gốc (README, CLAUDE, TOPIC) — KHÔNG loại md trong raw_data/ và data/
+/*.md
+
+# Dữ liệu gốc không dùng để seed (chỉ raw_data/shb/*.md được parse)
+raw_data/nhanuoc/
+raw_data/**/*.pdf
+raw_data/**/*.docx
+
+# Python / Node / cache
+**/node_modules/
+**/.venv/
+venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/dist/
+*.log
+.DS_Store

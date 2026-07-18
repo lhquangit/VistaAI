@@ -44,9 +44,17 @@ export function GapGraph({ analysis, setAnalysis, selected, setSelected }: GapGr
   const [file, setFile] = useState<File | null>(null);
   const [docCode, setDocCode] = useState("Thông tư mới");
 
+  const [error, setError] = useState<string | null>(null);
+
   async function runAnalyze() {
-    setLoading("analyze"); setSelected(null);
-    try { setAnalysis(await analyze(file, docCode)); } finally { setLoading(""); }
+    setLoading("analyze"); setSelected(null); setError(null);
+    try {
+      setAnalysis(await analyze(file, docCode));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setLoading("");
+    }
   }
   async function runRecheck() {
     if (!analysis) return;
@@ -93,7 +101,7 @@ export function GapGraph({ analysis, setAnalysis, selected, setSelected }: GapGr
     <div className="graph-wrap">
       <div style={{ display: "flex", flexDirection: "column", gap: 12, minHeight: 0 }}>
         <div className="card pad" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <input ref={fileRef} type="file" accept=".pdf,.doc,.docx,.md,.txt" hidden
+          <input ref={fileRef} type="file" accept=".md,.txt" hidden
             onChange={(e) => {
               const f = e.target.files?.[0] ?? null;
               setFile(f);
@@ -105,7 +113,8 @@ export function GapGraph({ analysis, setAnalysis, selected, setSelected }: GapGr
           <button className="btn primary" onClick={runAnalyze} disabled={loading !== ""}>
             {loading === "analyze" ? "Đang phân tích…" : "① Phân tích"}
           </button>
-          {!file && <span style={{ fontSize: 11, color: "var(--muted)" }}>chưa chọn file → dùng thông tư mẫu</span>}
+          {!file && <span style={{ fontSize: 11, color: "var(--muted)" }}>chỉ .md/.txt · chưa chọn → dùng thông tư mẫu</span>}
+          {error && <span style={{ fontSize: 12, color: "var(--danger)" }}>⚠️ {error}</span>}
           {analysis && (
             <button className="btn" onClick={runRecheck} disabled={loading !== ""}>
               {loading === "recheck" ? "Đang kiểm tra…" : "③ Upload bản đã sửa → kiểm tra lại"}

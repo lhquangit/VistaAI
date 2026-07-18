@@ -15,10 +15,20 @@ import analyzeMock from "./mocks/analyze.json";
 import recheckMock from "./mocks/recheck.json";
 
 export const USE_MOCK = (import.meta.env.VITE_USE_MOCK ?? "true") !== "false";
+// Gốc API: Railway/prod đặt VITE_API_BASE = URL clause_layer công khai; dev/compose fallback "/api" (proxy).
+export const API_BASE = import.meta.env.VITE_API_BASE ?? "/api";
+
+async function errorDetail(res: Response): Promise<string> {
+  try {
+    const j = await res.json();
+    if (j?.detail) return typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail);
+  } catch { /* ignore */ }
+  return `${res.status} ${res.statusText}`;
+}
 
 async function real<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, init);
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} @ ${path}`);
+  const res = await fetch(`${API_BASE}${path}`, init);
+  if (!res.ok) throw new Error(await errorDetail(res));
   return res.json() as Promise<T>;
 }
 
@@ -74,7 +84,7 @@ export async function ingest(
   form.append("file", file);
   form.append("document_code", documentCode);
   if (effectiveFrom) form.append("effective_from", effectiveFrom);
-  const res = await fetch(`/api/ingest`, { method: "POST", body: form });
+  const res = await fetch(`${API_BASE}/ingest`, { method: "POST", body: form });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
   return res.json() as Promise<IngestResult>;
 }
@@ -88,8 +98,8 @@ export async function analyze(file: File | null, documentCode: string): Promise<
   const form = new FormData();
   if (file) form.append("file", file);
   form.append("document_code", documentCode);
-  const res = await fetch(`/api/analyze`, { method: "POST", body: form });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  const res = await fetch(`${API_BASE}/analyze`, { method: "POST", body: form });
+  if (!res.ok) throw new Error(await errorDetail(res));
   return res.json() as Promise<GapAnalysis>;
 }
 
@@ -102,7 +112,7 @@ export async function recheck(analysisId: string, file: File | null, documentCod
   if (file) form.append("file", file);
   form.append("analysis_id", analysisId);
   form.append("document_code", documentCode);
-  const res = await fetch(`/api/recheck`, { method: "POST", body: form });
+  const res = await fetch(`${API_BASE}/recheck`, { method: "POST", body: form });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
   return res.json() as Promise<GapAnalysis>;
 }
