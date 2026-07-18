@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .analyze import analyze
 from .extract.clause import Clause, extract_clauses
+from .extract.doctype import AMENDMENT, classify_doc
 from .gap import Gap
 from .parse import parse_document
 from .store import ClauseStore
@@ -51,7 +52,8 @@ async def lifespan(app: FastAPI):
     store.index(all_clauses)
     app.state.store = store
     app.state.clauses = all_clauses          # giữ để phục vụ GET /clauses
-    print(f"[startup] indexed {len(store._keys)} clause nội bộ từ {len(DOC_NAME)} tài liệu")
+    # ASCII-only: avoid UnicodeEncodeError on a Windows cp1252 console at startup.
+    print(f"[startup] indexed {len(store._keys)} internal clauses from {len(DOC_NAME)} docs")
     yield
 
 
@@ -109,6 +111,78 @@ async def analyze_endpoint(
         "new_clauses_analyzed": len(analyzable),
         "internal_clauses": len(app.state.store._keys),
         "summary": {"total": len(gaps), "HIGH": sev["HIGH"], "MEDIUM": sev["MEDIUM"], "LOW": sev["LOW"]},
+        "gaps": [_serialize(g, document_code) for g in gaps],
+    }
+
+
+def _parse_date(s: str | None):
+    from datetime import date, datetime
+    if not s:
+        return date.today()
+    try:
+        return datetime.strptime(s.strip(), "%Y-%m-%d").date()
+    except ValueError:
+        return date.today()
+
+
+@app.post("/ingest")
+async def ingest_endpoint(
+    file: UploadFile | None = File(default=None),
+    document_code: str = Form(default="Thông tư mới"),
+    effective_from: str | None = Form(default=None),
+):
+    """Route an uploaded circular by type: REGULAR (compare vs internal) vs
+    AMENDMENT ("sửa đổi, bổ sung" → find parent, apply delta, re-compare).
+
+    DB modules are imported lazily so the in-memory demo (/analyze) still runs
+    without psycopg. Requires CLAUSE_DATABASE_URL for the DB-backed paths.
+    """
+    if file is not None:
+        suffix = Path(file.filename or "reg.pdf").suffix or ".pdf"
+        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
+            tmp.write(await file.read())
+            src = tmp.name
+    else:
+        src = str(DEFAULT_NEW_REG)
+
+    text = parse_document(src)
+    cls = classify_doc(text)  # regex-first classification (no LLM needed)
+    eff = _parse_date(effective_from)
+
+    try:
+        from . import amend, circular, db, store_db
+    except ImportError as exc:  # psycopg missing → DB paths unavailable
+        return {"status": "ERROR", "reason": f"DB layer chưa sẵn sàng: {exc}"}
+
+    if cls.doc_type == AMENDMENT:
+        if cls.needs_review or not cls.parent_code:
+            return {"status": "BLOCKED", "doc_type": AMENDMENT,
+                    "reason": cls.reason or "Không xác định được Thông tư gốc — cần rà."}
+        amend_clauses = extract_clauses(text, "TT-SD")
+        blocks = [c.content for c in amend_clauses
+                  if c.level in ("article", "clause", "point") and c.content.strip()]
+        with db.get_conn() as conn:
+            res = amend.process_amendment(
+                conn, parent_code=cls.parent_code, amendment_doc_code=document_code,
+                amendment_blocks=blocks, internal_store=app.state.store, effective_from=eff)
+        res["doc_type"] = AMENDMENT
+        if res.get("gaps"):
+            res["gaps"] = [_serialize(g, document_code) for g in res["gaps"]]
+        return res
+
+    # REGULAR: persist the circular + gap analysis, and record the run.
+    slug = cls.own_code or document_code
+    reg_clauses = extract_clauses(text, "".join(ch if ch.isalnum() else "-" for ch in slug.upper())[:24].strip("-") or "TT-MOI")
+    with db.get_conn() as conn:
+        circular.persist_circular(conn, slug, reg_clauses, title=document_code, effective_from=eff)
+        gaps = analyze(reg_clauses, app.state.store, limit=20)
+        doc_id = store_db.get_document_by_code(conn, slug)["id"]
+        sev = Counter(g.severity for g in gaps)
+        summary = {"total": len(gaps), "HIGH": sev["HIGH"], "MEDIUM": sev["MEDIUM"], "LOW": sev["LOW"]}
+        analysis_id = store_db.insert_analysis(conn, doc_id, eff, summary, gaps=gaps)
+    return {
+        "status": "OK", "doc_type": "REGULAR", "doc_code": slug,
+        "analysis_id": analysis_id, "summary": summary,
         "gaps": [_serialize(g, document_code) for g in gaps],
     }
 
