@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import cytoscape, { type Core, type ElementDefinition, type EdgeSingular, type NodeSingular } from "cytoscape";
-import { analyze, recheck } from "./api";
-import type { Gap, GapAnalysis, GapStatus, Severity } from "./types";
+import { analyze, getModels, recheck } from "./api";
+import type { Gap, GapAnalysis, GapStatus, ModelInfo, Severity } from "./types";
 
 const SEVERITY_COLOR: Record<Severity, string> = { HIGH: "#f87171", MEDIUM: "#fbbf24", LOW: "#38bdf8" };
 const STATUS_COLOR: Record<GapStatus, string> = { OPEN: "", RESOLVED: "#34d399", NEW: "#fbbf24" };
@@ -43,10 +43,19 @@ export function GapGraph({ analysis, setAnalysis, selected, setSelected }: GapGr
   const [copied, setCopied] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [docCode, setDocCode] = useState("Thông tư mới");
+  const [models, setModels] = useState<ModelInfo[]>([]);
+  const [modelId, setModelId] = useState("");
+
+  useEffect(() => {
+    getModels().then((r) => {
+      setModels(r.models.filter((m) => m.can_chat));
+      setModelId(r.default_chat);
+    }).catch(() => setModels([]));
+  }, []);
 
   async function runAnalyze() {
     setLoading("analyze"); setSelected(null);
-    try { setAnalysis(await analyze(file, docCode)); } finally { setLoading(""); }
+    try { setAnalysis(await analyze(file, docCode, modelId || undefined)); } finally { setLoading(""); }
   }
   async function runRecheck() {
     if (!analysis) return;
@@ -105,6 +114,18 @@ export function GapGraph({ analysis, setAnalysis, selected, setSelected }: GapGr
           <button className="btn primary" onClick={runAnalyze} disabled={loading !== ""}>
             {loading === "analyze" ? "Đang phân tích…" : "① Phân tích"}
           </button>
+          {models.length > 0 && (
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--muted)" }}>
+              🧠 Model
+              <select className="btn" value={modelId} disabled={loading !== ""}
+                onChange={(e) => setModelId(e.target.value)}
+                title="Chọn model LLM (API hoặc local) để trích xuất/so lệch">
+                {models.map((m) => (
+                  <option key={m.id} value={m.id}>{m.label}{m.is_default_chat ? " (mặc định)" : ""}</option>
+                ))}
+              </select>
+            </label>
+          )}
           {!file && <span style={{ fontSize: 11, color: "var(--muted)" }}>chưa chọn file → dùng thông tư mẫu</span>}
           {analysis && (
             <button className="btn" onClick={runRecheck} disabled={loading !== ""}>

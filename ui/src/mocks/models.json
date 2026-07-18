@@ -1,0 +1,10 @@
+{
+  "default_chat": "fpt-deepseek",
+  "default_embedding": "fpt-embed",
+  "models": [
+    { "id": "fpt-deepseek", "label": "FPT · DeepSeek V4 Flash", "provider": "openai_compatible", "can_chat": true, "can_embed": false, "is_default_chat": true },
+    { "id": "ollama-local", "label": "Local · Ollama (qwen2.5)", "provider": "openai_compatible", "can_chat": true, "can_embed": false, "is_default_chat": false },
+    { "id": "openai-gpt4o", "label": "OpenAI · GPT-4o", "provider": "openai_compatible", "can_chat": true, "can_embed": true, "is_default_chat": false },
+    { "id": "anthropic-sonnet", "label": "Anthropic · Claude Sonnet", "provider": "anthropic", "can_chat": true, "can_embed": false, "is_default_chat": false }
+  ]
+}

@@ -166,6 +166,22 @@ export interface Gap {
   citations: GapCitation[];
 }
 
+// ---- Model hub ----
+export interface ModelInfo {
+  id: string;
+  label: string;
+  provider: string;
+  can_chat: boolean;
+  can_embed: boolean;
+  is_default_chat: boolean;
+}
+
+export interface ModelsResponse {
+  default_chat: string;
+  default_embedding: string | null;
+  models: ModelInfo[];
+}
+
 export interface GapAnalysis {
   new_document: string;
   analysis_id: string;
