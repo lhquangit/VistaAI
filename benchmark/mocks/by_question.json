@@ -1,0 +1,28 @@
+{
+  "_comment": "Mock theo từng câu hỏi để harness thể hiện đúng kỳ vọng (extended thắng). Thay bằng API thật ở C6.",
+
+  "q-amend-01": {
+    "standard": { "answer": "5 ngày.", "citations": [{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2","article_no":"8","clause_no":"2","point_no":null,"version_no":1,"chunk_id":"old"}], "warnings": [], "evidence": [{"clause_key":"TT10-2024-D8-K2","version_no":1,"content":"5 ngày.","effective_from":"2024-01-01","effective_to":"2026-07-01","status":"SUPERSEDED"}] },
+    "extended": { "answer": "3 ngày.", "citations": [{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2","article_no":"8","clause_no":"2","point_no":null,"version_no":2,"chunk_id":"new"}], "warnings": [], "evidence": [{"clause_key":"TT10-2024-D8-K2","version_no":2,"content":"3 ngày.","effective_from":"2026-07-01","effective_to":null,"status":"ACTIVE"}] }
+  },
+
+  "q-amend-02-historical": {
+    "standard": { "answer": "3 ngày.", "citations": [{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2","article_no":"8","clause_no":"2","point_no":null,"version_no":2,"chunk_id":"new"}], "warnings": [], "evidence": [{"clause_key":"TT10-2024-D8-K2","version_no":2,"content":"3 ngày.","effective_from":"2026-07-01","effective_to":null,"status":"ACTIVE"}] },
+    "extended": { "answer": "5 ngày.", "citations": [{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2","article_no":"8","clause_no":"2","point_no":null,"version_no":1,"chunk_id":"old"}], "warnings": [], "evidence": [{"clause_key":"TT10-2024-D8-K2","version_no":1,"content":"5 ngày.","effective_from":"2024-01-01","effective_to":"2026-07-01","status":"SUPERSEDED"}] }
+  },
+
+  "q-crossref-01": {
+    "standard": { "answer": "Theo Điều 3 Quy định A.", "citations": [{"document":"Quy định A","clause_key":"A-D3-K2","article_no":"3","clause_no":"2","point_no":null,"version_no":1,"chunk_id":"a"}], "warnings": [], "evidence": [{"clause_key":"A-D3-K2","version_no":1,"content":"... theo Điều 8 Quy định B.","effective_from":"2023-06-01","effective_to":null,"status":"ACTIVE"}] },
+    "extended": { "answer": "Căn cứ Điều 8 TT10/2024 (được A dẫn chiếu).", "citations": [{"document":"Quy định A","clause_key":"A-D3-K2","article_no":"3","clause_no":"2","point_no":null,"version_no":1,"chunk_id":"a"},{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2","article_no":"8","clause_no":"2","point_no":null,"version_no":2,"chunk_id":"new"}], "warnings": [], "evidence": [{"clause_key":"A-D3-K2","version_no":1,"content":"... theo Điều 8.","effective_from":"2023-06-01","effective_to":null,"status":"ACTIVE"},{"clause_key":"TT10-2024-D8-K2","version_no":2,"content":"3 ngày.","effective_from":"2026-07-01","effective_to":null,"status":"ACTIVE"}] }
+  },
+
+  "q-partial-01": {
+    "standard": { "answer": "Không rõ điểm nào còn hiệu lực.", "citations": [{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2-B","article_no":"8","clause_no":"2","point_no":"b","version_no":1,"chunk_id":"b-old"}], "warnings": [], "evidence": [{"clause_key":"TT10-2024-D8-K2-B","version_no":1,"content":"điểm b (cũ).","effective_from":"2024-01-01","effective_to":"2026-07-01","status":"SUPERSEDED"}] },
+    "extended": { "answer": "Điểm a giữ nguyên; điểm b đã cập nhật.", "citations": [{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2-A","article_no":"8","clause_no":"2","point_no":"a","version_no":1,"chunk_id":"a"},{"document":"TT sửa đổi/2026","clause_key":"TT10-2024-D8-K2-B","article_no":"8","clause_no":"2","point_no":"b","version_no":2,"chunk_id":"b-new"}], "warnings": [], "evidence": [{"clause_key":"TT10-2024-D8-K2-A","version_no":1,"content":"điểm a.","effective_from":"2024-01-01","effective_to":null,"status":"ACTIVE"},{"clause_key":"TT10-2024-D8-K2-B","version_no":2,"content":"điểm b (mới).","effective_from":"2026-07-01","effective_to":null,"status":"ACTIVE"}] }
+  },
+
+  "q-conflict-01": {
+    "standard": { "answer": "Cả hai đều quy định thời hạn xử lý.", "citations": [{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2","article_no":"8","clause_no":"2","point_no":null,"version_no":2,"chunk_id":"new"}], "warnings": [], "evidence": [{"clause_key":"TT10-2024-D8-K2","version_no":2,"content":"3 ngày.","effective_from":"2026-07-01","effective_to":null,"status":"ACTIVE"}] },
+    "extended": { "answer": "KHÔNG nhất quán: TT10 quy định 3 ngày, Quy định B quy định 5 ngày.", "citations": [{"document":"TT10/2024","clause_key":"TT10-2024-D8-K2","article_no":"8","clause_no":"2","point_no":null,"version_no":2,"chunk_id":"new"},{"document":"Quy định B","clause_key":"REG-B-D3-K1","article_no":"3","clause_no":"1","point_no":null,"version_no":1,"chunk_id":"b"}], "warnings": [{"type":"CONFLICT","clause_a":"TT10-2024-D8-K2","clause_b":"REG-B-D3-K1","reason":"3 ngày vs 5 ngày."}], "evidence": [{"clause_key":"TT10-2024-D8-K2","version_no":2,"content":"3 ngày.","effective_from":"2026-07-01","effective_to":null,"status":"ACTIVE"},{"clause_key":"REG-B-D3-K1","version_no":1,"content":"5 ngày.","effective_from":"2025-01-01","effective_to":null,"status":"ACTIVE"}] }
+  }
+}

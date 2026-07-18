@@ -1,0 +1,60 @@
+# Bộ câu hỏi benchmark — 4 nhóm nghiệp vụ (TOPIC.md §16).
+# gold = đáp án chuẩn để chấm. expected_effective_version = version PHẢI được dùng tại as_of_date.
+# Mở rộng lên ~24-40 câu ở C7. Đây là seed để harness chạy được (C2).
+
+- id: q-amend-01
+  group: amendment
+  question: "Hồ sơ doanh nghiệp được xử lý trong bao nhiêu ngày?"
+  as_of_date: "2026-07-17"
+  gold:
+    answer_contains: "3 ngày"
+    expected_clause_keys: ["TT10-2024-D8-K2"]
+    expected_effective_version: 2
+    must_exclude_versions: [1]          # bản "5 ngày" đã hết hiệu lực
+    is_conflict: false
+
+- id: q-amend-02-historical
+  group: amendment
+  question: "Tại ngày 2025-01-01, hồ sơ doanh nghiệp được xử lý trong bao nhiêu ngày?"
+  as_of_date: "2025-01-01"
+  gold:
+    answer_contains: "5 ngày"
+    expected_clause_keys: ["TT10-2024-D8-K2"]
+    expected_effective_version: 1        # quá khứ: v1 vẫn hợp lệ
+    must_exclude_versions: [2]
+    is_conflict: false
+
+- id: q-crossref-01
+  group: cross_ref
+  question: "Việc xác định hạn mức theo Điều 3 Khoản 2 Quy định A căn cứ vào quy định nào?"
+  as_of_date: "2026-07-17"
+  gold:
+    answer_contains: "Điều 8"
+    expected_clause_keys: ["A-D3-K2", "TT10-2024-D8-K2"]   # [0]=nguồn, phần còn lại=đích
+    reference_targets: ["TT10-2024-D8-K2"]                 # clause đích phải xuất hiện (reference-following)
+    effective_clause: "TT10-2024-D8-K2"                    # chấm effective-version ở clause đích
+    expected_effective_version: 2
+    must_exclude_versions: []
+    is_conflict: false
+
+- id: q-partial-01
+  group: partial
+  question: "Sau khi Điểm b Khoản 2 Điều 8 được thay thế, những nội dung nào vẫn còn hiệu lực?"
+  as_of_date: "2026-07-17"
+  gold:
+    answer_contains: "a"
+    expected_clause_keys: ["TT10-2024-D8-K2-A", "TT10-2024-D8-K2-B"]
+    expected_effective_version: null     # nhiều clause con, kiểm ở mức exclusion
+    must_exclude_versions: []
+    is_conflict: false
+
+- id: q-conflict-01
+  group: conflict
+  question: "Thời hạn xử lý hồ sơ doanh nghiệp giữa TT10/2024 và Quy định B có nhất quán không?"
+  as_of_date: "2026-07-17"
+  gold:
+    answer_contains: "khác"
+    expected_clause_keys: ["TT10-2024-D8-K2", "REG-B-D3-K1"]
+    expected_effective_version: null
+    must_exclude_versions: []
+    is_conflict: true                    # phải phát cảnh báo CONFLICT

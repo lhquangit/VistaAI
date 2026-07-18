@@ -1,0 +1,26 @@
+{
+  "answer": "Hồ sơ doanh nghiệp được xử lý trong 5 ngày.",
+  "citations": [
+    {
+      "document": "TT10/2024",
+      "clause_key": "TT10-2024-D8-K2",
+      "article_no": "8",
+      "clause_no": "2",
+      "point_no": null,
+      "version_no": 1,
+      "chunk_id": "sag-chunk-old001"
+    }
+  ],
+  "warnings": [],
+  "evidence": [
+    {
+      "clause_key": "TT10-2024-D8-K2",
+      "version_no": 1,
+      "content": "Hồ sơ doanh nghiệp được xử lý trong 5 ngày.",
+      "effective_from": "2024-01-01",
+      "effective_to": "2026-07-01",
+      "status": "SUPERSEDED"
+    }
+  ],
+  "mode": "standard"
+}

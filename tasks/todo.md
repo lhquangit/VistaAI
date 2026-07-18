@@ -10,7 +10,7 @@ Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
 | Track                     | Người phụ trách | Task                                       |
 | ------------------------- | --------------- | ------------------------------------------ |
 | **A — Data & Extraction** | (tên)           | T3, T4, T9, T11, T13                       |
-| **B — Versioning Core**   | (tên)           | T1, T0, T2, T5, T6, T7, T10, T12, T14, T17 |
+| **B — Versioning Core**   | (tên)           | T0, T1, T2, T5, T6, T7, T7b, T7c, T10, T12, T14, T17 |
 | **C — Demo & Benchmark**  | (tên)           | T8, T15, T16, T18, T19, T20, T21, T22      |
 
 
@@ -50,6 +50,14 @@ Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
   - Acceptance: nhận bằng chứng *đã resolve* → Claude sinh câu trả lời kèm ≥1 citation (tên văn bản + Điều/Khoản/Điểm + chunk gốc).
   - Verify: hỏi "quy định hiện hành?" → trả bản mới, citation đúng vị trí.
   - Files: `clause_layer/clause_layer/answer.py`, `main.py` (`POST /ask`)
+- **T7b [P0][B] Read endpoints: `/clauses`, `/graph`, `/timeline`** — MỞ KHÓA C bỏ mock
+  - Acceptance: 3 endpoint query thẳng 3 bảng, trả đúng shape `docs/api-contract.md` (graph có nodes/edges REFERENCES/AMENDS/SUPERSEDES + status; timeline theo `clause_key`).
+  - Verify: C bật `VITE_USE_MOCK=false` render được cả 3 tab từ dữ liệu thật.
+  - Files: `clause_layer/clause_layer/main.py`, `queries.py`
+- **T7c [P1][B] `POST /ingest`: SAG ingest + clause pipeline** — cho tab Upload
+  - Acceptance: nhận tệp + document_code + effective_from → chạy SAG ingest VÀ Clause Extractor+versioning; trả `clauses_extracted[]`, `operations[]`, `issues[]` (shape §3b). KHÔNG chỉ SAG.
+  - Verify: upload 1 file hero → clause_versions tăng; UI Upload (live) hiện cấu trúc.
+  - Files: `clause_layer/clause_layer/main.py`, `ingest.py`
 - **T8 [P0][C] Scaffold UI + skeleton benchmark**
   - Acceptance: `ui/` chạy (Vite+cytoscape) hiển thị list clause/version từ API; `benchmark/questions.yaml` có schema 4 nhóm + gold field.
   - Verify: `npm run dev` mở trang; `questions.yaml` parse được.

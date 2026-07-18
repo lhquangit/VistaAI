@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    { "id": "doc:TT10/2024", "type": "Document", "label": "TT10/2024" },
+    { "id": "doc:TT-sua-doi/2026", "type": "Document", "label": "TT sửa đổi/2026" },
+    { "id": "doc:A", "type": "Document", "label": "Quy định A" },
+    { "id": "doc:B", "type": "Document", "label": "Quy định B" },
+    { "id": "clause:TT10-2024-D8-K2", "type": "Clause", "label": "TT10 Điều 8 Khoản 2", "document": "TT10/2024", "clause_key": "TT10-2024-D8-K2" },
+    { "id": "ver:TT10-2024-D8-K2#1", "type": "Version", "label": "v1 (5 ngày)", "status": "SUPERSEDED", "document": "TT10/2024", "content": "Hồ sơ doanh nghiệp được xử lý trong 5 ngày.", "effective_from": "2024-01-01", "effective_to": "2026-07-01" },
+    { "id": "ver:TT10-2024-D8-K2#2", "type": "Version", "label": "v2 (3 ngày)", "status": "ACTIVE", "document": "TT sửa đổi/2026", "content": "Hồ sơ doanh nghiệp được xử lý trong 3 ngày.", "effective_from": "2026-07-01", "effective_to": null },
+    { "id": "clause:A-D3-K2", "type": "Clause", "label": "A Điều 3 Khoản 2", "document": "Quy định A", "clause_key": "A-D3-K2" },
+    { "id": "ver:A-D3-K2#1", "type": "Version", "label": "v1", "status": "ACTIVE", "document": "Quy định A", "content": "Việc xác định hạn mức thực hiện theo Điều 8 TT10/2024.", "effective_from": "2023-06-01", "effective_to": null },
+    { "id": "clause:REG-B-D3-K1", "type": "Clause", "label": "B Điều 3 Khoản 1", "document": "Quy định B", "clause_key": "REG-B-D3-K1" },
+    { "id": "ver:REG-B-D3-K1#1", "type": "Version", "label": "v1 (5 ngày)", "status": "ACTIVE", "document": "Quy định B", "content": "Hồ sơ doanh nghiệp được xử lý trong 5 ngày.", "effective_from": "2025-01-01", "effective_to": null }
+  ],
+  "edges": [
+    { "source": "doc:TT10/2024", "target": "clause:TT10-2024-D8-K2", "type": "CONTAINS" },
+    { "source": "clause:TT10-2024-D8-K2", "target": "ver:TT10-2024-D8-K2#1", "type": "HAS_VERSION" },
+    { "source": "clause:TT10-2024-D8-K2", "target": "ver:TT10-2024-D8-K2#2", "type": "HAS_VERSION" },
+    { "source": "ver:TT10-2024-D8-K2#2", "target": "ver:TT10-2024-D8-K2#1", "type": "SUPERSEDES" },
+    { "source": "doc:TT-sua-doi/2026", "target": "ver:TT10-2024-D8-K2#2", "type": "AMENDS" },
+    { "source": "doc:A", "target": "clause:A-D3-K2", "type": "CONTAINS" },
+    { "source": "clause:A-D3-K2", "target": "ver:A-D3-K2#1", "type": "HAS_VERSION" },
+    { "source": "clause:A-D3-K2", "target": "clause:TT10-2024-D8-K2", "type": "REFERENCES" },
+    { "source": "doc:B", "target": "clause:REG-B-D3-K1", "type": "CONTAINS" },
+    { "source": "clause:REG-B-D3-K1", "target": "ver:REG-B-D3-K1#1", "type": "HAS_VERSION" },
+    { "source": "clause:REG-B-D3-K1", "target": "ver:TT10-2024-D8-K2#2", "type": "CONFLICTS_WITH" }
+  ]
+}
