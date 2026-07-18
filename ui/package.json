@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "sync:legal": "node scripts/sync-legal-data.mjs",
+    "predev": "npm run sync:legal",
     "dev": "vite",
+    "prebuild": "npm run sync:legal",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },

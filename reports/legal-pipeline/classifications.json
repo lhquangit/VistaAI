@@ -1,0 +1,311 @@
+[
+  {
+    "path": "..\\data\\nha_nuoc\\01-2018-VBHN-NHNN.md",
+    "document_code": "VBHN1-2018",
+    "kind": "CONSOLIDATED",
+    "effective_from": "2016-01-01",
+    "target_document_codes": [
+      "TT24-2015",
+      "TT18-2017"
+    ],
+    "document_title": "Văn bản hợp nhất số 01/VBHN-NHNN — Quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú",
+    "target_document_references": [
+      "Thông tư số 24/2015/TT-NHNN ngày 08 tháng 12 năm 2015 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú, có hiệu lực kế từ ngày 01 tháng 01 năm 2016, được sửa đổi, bổ sung bởi:",
+      "Thông tư số 18/2017/TT-NHNN ngày 27 tháng l2 năm 2017 của Thống đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bố sung một số điều của Thông tư số 24/2015/TT-NHNN ngày 08 tháng 12 năm 2015 của Thống đốc Ngân hàng Nhà nước quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú, có hiệu lực kể từ ngày 01 tháng 01 năm 2018."
+    ],
+    "subtype": "CONSOLIDATED_SNAPSHOT",
+    "evidence": [
+      "preamble: văn bản hợp nhất"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\06-2019-VBHN-NHNN.md",
+    "document_code": "VBHN6-2019",
+    "kind": "CONSOLIDATED",
+    "effective_from": "2016-01-01",
+    "target_document_codes": [
+      "TT24-2015",
+      "TT42-2018"
+    ],
+    "document_title": "Văn bản hợp nhất số 06/VBHN-NHNN — Quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú",
+    "target_document_references": [
+      "Thông tư số 24/2015/TT-NHNN ngày 08 tháng 12 năm 2015 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú, có hiệu lực kể từ ngày 01 tháng 01 năm 2016, được sửa đổi, bổ sung bởi:",
+      "Thông tư số 42/2018/TT-NHNN ngày 28 tháng 12 năm 2018 của Thông đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một số điều của Thông tư số 24/2015/TT-NHNN ngày 08 tháng 12 năm 2015 của Thống đốc Ngân hàng Nhà nước quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú, có hiệu lực kể từ ngày 01 tháng 01 năm 2019."
+    ],
+    "subtype": "CONSOLIDATED_SNAPSHOT",
+    "evidence": [
+      "preamble: văn bản hợp nhất"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\06-VBHN-NHNN.md",
+    "document_code": "VBHN6-UNKNOWN",
+    "kind": "CONSOLIDATED",
+    "effective_from": "2017-03-15",
+    "target_document_codes": [
+      "TT39-2016",
+      "TT6-2023",
+      "TT10-2023",
+      "TT12-2024",
+      "TT52-2025"
+    ],
+    "document_title": "Văn bản hợp nhất số 06/VBHN-NHNN — Quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng",
+    "target_document_references": [
+      "Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng, có hiệu lực kể từ ngày 15 tháng 3 năm 2017, được sửa đổi, bổ sung bởi:",
+      "1.** Thông tư số 06/2023/TT-NHNN ngày 28 tháng 6 năm 2023 của Thống đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng, có hiệu lực kể từ ngày 01 tháng 9 năm 2023.",
+      "2.** Thông tư số 10/2023/TT-NHNN ngày 23 tháng 8 năm 2023 của Thống đốc Ngân hàng Nhà nước Việt Nam ngưng hiệu lực thi hành một số nội dung của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng (đã được bổ sung tại Thông tư số 06/2023/TT-NHNN ngày 28 tháng 6 năm 2023 của Thống đốc Ngân hàng Nhà nước Việt Nam), có hiệu lực kể từ ngày 01 tháng 9 năm 2023.",
+      "3.** Thông tư số 12/2024/TT-NHNN ngày 28 tháng 6 năm 2024 của Thống đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng, có hiệu lực kể từ ngày 01 tháng 7 năm 2024.",
+      "4.** Thông tư số 52/2025/TT-NHNN ngày 25 tháng 12 năm 2025 của Thống đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng, có hiệu lực kể từ ngày 25 tháng 12 năm 2025."
+    ],
+    "subtype": "CONSOLIDATED_SNAPSHOT",
+    "evidence": [
+      "preamble: văn bản hợp nhất"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\12-2024-TT-NHNN.md",
+    "document_code": "TT12-2024",
+    "kind": "AMENDMENT",
+    "effective_from": "2024-07-01",
+    "target_document_codes": [
+      "TT39-2016"
+    ],
+    "document_title": "Thông tư số 12/2024/TT-NHNN — Sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng",
+    "target_document_references": [
+      "Số: 1# /2024/TT-NHNN Hà Nội, ngày 2ý tháng 6năm 2024 ¬ THÔNG TƯ __. - Sửa đôi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam _ quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng"
+    ],
+    "subtype": "AMENDING_CIRCULAR",
+    "evidence": [
+      "preamble/title: sửa đổi, bổ sung hoặc bãi bỏ"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\18-VBHN-NHNN.md",
+    "document_code": "VBHN18-UNKNOWN",
+    "kind": "CONSOLIDATED",
+    "effective_from": "2017-03-15",
+    "target_document_codes": [
+      "TT39-2016",
+      "TT6-2023"
+    ],
+    "document_title": "Văn bản hợp nhất số 18/VBHN-NHNN — Quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng",
+    "target_document_references": [
+      ": Thống đốc Ngân hàng Nhà nước Việt Nam ban hành Thông tư sửa đôi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng (sau đây gọi là Thông tư số 39/2016/TT-NHNN). ”",
+      "Thông tư số 06/2023/TT-NHNN ngày 28 tháng 6 năm 2023 của Thống đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một sô điều của Thông tư sô 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng, có hiệu lực kể từ ngày 01 tháng 9 năm 2023."
+    ],
+    "subtype": "CONSOLIDATED_SNAPSHOT",
+    "evidence": [
+      "preamble: văn bản hợp nhất"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\24-2015-TT-NHNN.md",
+    "document_code": "TT24-2015",
+    "kind": "ORIGINAL",
+    "effective_from": "2016-01-01",
+    "target_document_codes": [],
+    "document_title": "Thông tư số 24/2015/TT-NHNN",
+    "target_document_references": [],
+    "subtype": "NEW_CIRCULAR",
+    "evidence": [
+      "enactment: thông tư quy định/hướng dẫn"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\25-2016-VBHN-NHNN.md",
+    "document_code": "VBHN25-2016",
+    "kind": "CONSOLIDATED",
+    "effective_from": null,
+    "target_document_codes": [
+      "TT24-2015",
+      "TT7-2016"
+    ],
+    "document_title": "Văn bản hợp nhất số 25/VBHN-NHNN — Quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú",
+    "target_document_references": [
+      "Thông tư số 24/2015/TT-NHNN ngày 08 tháng 12 năm 2015 của Thống đôc Ngân hàng Nhà nước Việt Nam quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú, có hiệu lực kể từ ngày 01 tháng 01 năm 2016, được sửa đôi, bổ sung bởi:",
+      "Thông tư số 07/2016/TT-NHNN ngày 27 tháng 05 năm 2016 của Thống độc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một sô điều của Thông tư sô 24/2015/TT-NHNN ngày 08 tháng 12 năm 2015 của Thống đốc Ngân hàng Nhà nước quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú, có hiệu lực kể từ ngày 01 tháng 06 năm 2016."
+    ],
+    "subtype": "CONSOLIDATED_SNAPSHOT",
+    "evidence": [
+      "preamble: văn bản hợp nhất"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\33-2012-TT-NHNN.md",
+    "document_code": "TT33-2012",
+    "kind": "ORIGINAL",
+    "effective_from": "2012-12-24",
+    "target_document_codes": [],
+    "document_title": "Thông tư số 33/2012/TT-NHNN",
+    "target_document_references": [],
+    "subtype": "NEW_CIRCULAR",
+    "evidence": [
+      "enactment: thông tư quy định/hướng dẫn"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\36-2018-TT-NHNN.md",
+    "document_code": "TT36-2018",
+    "kind": "ORIGINAL",
+    "effective_from": "2019-02-15",
+    "target_document_codes": [],
+    "document_title": "Thông tư số 36/2018/TT-NHNN",
+    "target_document_references": [],
+    "subtype": "NEW_CIRCULAR",
+    "evidence": [
+      "enactment: thông tư quy định/hướng dẫn"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\39-2016-TT-NHNN.md",
+    "document_code": "TT39-2016",
+    "kind": "ORIGINAL",
+    "effective_from": "2017-03-15",
+    "target_document_codes": [],
+    "document_title": "Thông tư số 39/2016/TT-NHNN",
+    "target_document_references": [],
+    "subtype": "NEW_CIRCULAR",
+    "evidence": [
+      "enactment: thông tư quy định/hướng dẫn"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\42-2018-TT-NHNN.md",
+    "document_code": "TT42-2018",
+    "kind": "AMENDMENT",
+    "effective_from": "2019-01-01",
+    "target_document_codes": [
+      "TT24-2015"
+    ],
+    "document_title": "Thông tư số 42/2018/TT-NHNN",
+    "target_document_references": [
+      "Thống đốc Ngân hàng Nhà nước Việt Nam ban hành Thông tư sửa đổi, bổ sung một số điều của Thông tư số 24/2015/TT-NHNN ngày 08 tháng 12 năm 2015 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định cho vay bằng ngoại tệ của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng vay là người cư trú (sau đây gọi là Thông tư số 24/2015/TT-NHNN)."
+    ],
+    "subtype": "AMENDING_CIRCULAR",
+    "evidence": [
+      "preamble/title: sửa đổi, bổ sung hoặc bãi bỏ"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\52-2025-TT-NHNN.md",
+    "document_code": "TT52-2025",
+    "kind": "AMENDMENT",
+    "effective_from": "2025-12-25",
+    "target_document_codes": [
+      "TT39-2016"
+    ],
+    "document_title": "Thông tư số 52/2025/TT-NHNN",
+    "target_document_references": [
+      "Thống đốc Ngân hàng Nhà nước Việt Nam ban hành Thông tư sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng."
+    ],
+    "subtype": "AMENDING_CIRCULAR",
+    "evidence": [
+      "preamble/title: sửa đổi, bổ sung hoặc bãi bỏ"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\Thong_tu_06-2023-TT-NHNN.md",
+    "document_code": "TT6-2023",
+    "kind": "AMENDMENT",
+    "effective_from": "2023-09-01",
+    "target_document_codes": [
+      "TT39-2016"
+    ],
+    "document_title": "Thông tư số 06/2023/TT-NHNN — Sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng",
+    "target_document_references": [
+      "Thống đốc Ngân hàng Nhà nước Việt Nam ban hành Thông tư sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng (sau đây gọi là Thông tư số 39/2016/TT-NHNN)."
+    ],
+    "subtype": "AMENDING_CIRCULAR",
+    "evidence": [
+      "preamble/title: sửa đổi, bổ sung hoặc bãi bỏ"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\Thong_tu_10-2023-TT-NHNN.md",
+    "document_code": "TT10-2023",
+    "kind": "AMENDMENT",
+    "effective_from": "2023-09-01",
+    "target_document_codes": [
+      "TT39-2016",
+      "TT6-2023"
+    ],
+    "document_title": "Thông tư số 10/2023/TT-NHNN — Ngưng hiệu lực thi hành một số nội dung của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng (đã được bổ sung tại Thông tư số 06/2023/TT-NHNN ngày 28 tháng 6 năm 2023 của Thống đốc Ngân hàng Nhà nước Việt Nam)",
+    "target_document_references": [
+      "Thống đốc Ngân hàng Nhà nước Việt Nam ban hành Thông tư ngưng hiệu lực thi hành một số nội dung của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng (đã được bổ sung tại Thông tư số 06/2023/TT-NHNN ngày 28 tháng 6 năm 2023 của Thống đốc Ngân hàng Nhà nước Việt Nam).",
+      "TT6-2023"
+    ],
+    "subtype": "SUSPENSION",
+    "evidence": [
+      "preamble: ngưng hiệu lực"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\Thong_tu_21-2017-TT-NHNN.md",
+    "document_code": "TT21-2017",
+    "kind": "ORIGINAL",
+    "effective_from": "2018-04-02",
+    "target_document_codes": [],
+    "document_title": "Thông tư số 21/2017/TT-NHNN — Quy định về phương thức giải ngân vốn cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng",
+    "target_document_references": [],
+    "subtype": "NEW_CIRCULAR",
+    "evidence": [
+      "enactment: thông tư quy định/hướng dẫn"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\Thong_tu_29-2026-TT-NHNN.md",
+    "document_code": "TT29-2026",
+    "kind": "AMENDMENT",
+    "effective_from": "2026-08-15",
+    "target_document_codes": [
+      "TT39-2016"
+    ],
+    "document_title": "Thông tư số 29/2026/TT-NHNN — Sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng",
+    "target_document_references": [
+      "Thống đốc Ngân hàng Nhà nước Việt Nam ban hành Thông tư sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN quy định về hoạt động cho vay của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng."
+    ],
+    "subtype": "AMENDING_CIRCULAR",
+    "evidence": [
+      "preamble/title: sửa đổi, bổ sung hoặc bãi bỏ"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\Thong_tu_32-2026-TT-NHNN.md",
+    "document_code": "TT32-2026",
+    "kind": "ORIGINAL",
+    "effective_from": "2026-08-18",
+    "target_document_codes": [],
+    "document_title": "Thông tư số 32/2026/TT-NHNN — Quy định về hoạt động cho vay để đầu tư ra nước ngoài của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đối với khách hàng",
+    "target_document_references": [],
+    "subtype": "NEW_CIRCULAR",
+    "evidence": [
+      "enactment: thông tư quy định/hướng dẫn"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\ThongTu16_2014.md",
+    "document_code": "TT16-2014",
+    "kind": "ORIGINAL",
+    "effective_from": "2014-09-15",
+    "target_document_codes": [],
+    "document_title": "THÔNG TƯ — Hướng dẫn sử dụng tài khoản ngoại tệ, tài khoản đồng Việt Nam của người cư trú, người không cư trú tại ngân hàng được phép",
+    "target_document_references": [],
+    "subtype": "NEW_CIRCULAR",
+    "evidence": [
+      "enactment: thông tư quy định/hướng dẫn"
+    ]
+  },
+  {
+    "path": "..\\data\\nha_nuoc\\ThongTu49_2018.md",
+    "document_code": "TT49-2018",
+    "kind": "ORIGINAL",
+    "effective_from": "2019-07-15",
+    "target_document_codes": [],
+    "document_title": "THÔNG TƯ — Quy định về tiền gửi có kỳ hạn",
+    "target_document_references": [],
+    "subtype": "NEW_CIRCULAR",
+    "evidence": [
+      "enactment: thông tư quy định/hướng dẫn"
+    ]
+  }
+]

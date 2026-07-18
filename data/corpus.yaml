@@ -1,0 +1,37 @@
+schema_version: 1
+snapshot_date: 2026-07-18
+
+documents:
+  - path: nha_nuoc/ThongTu16_2014.md
+    document_code: TT16-2014
+    title: Thông tư 16/2014/TT-NHNN
+    corpus_type: STATE_LAW
+    authority: Ngân hàng Nhà nước Việt Nam
+    issued_date: 2014-08-01
+    effective_from: 2014-09-15
+    date_basis: LEGAL_TEXT
+
+  - path: nha_nuoc/ThongTu49_2018.md
+    document_code: TT49-2018
+    title: Thông tư 49/2018/TT-NHNN
+    corpus_type: STATE_LAW
+    authority: Ngân hàng Nhà nước Việt Nam
+    issued_date: 2018-12-31
+    effective_from: 2019-07-15
+    date_basis: LEGAL_TEXT
+
+  - path: noi_bo/SHB_Quy_dinh_Tien_gui_Co_ky_han_Ebank.md
+    document_code: SHB-TGCKH-EBANK
+    title: Quy định giao dịch tiền gửi có kỳ hạn qua Ngân hàng điện tử SHB
+    corpus_type: INTERNAL_POLICY
+    owner_unit: SHB
+    effective_from: 2026-07-18
+    date_basis: CORPUS_SNAPSHOT
+
+  - path: noi_bo/SHB_Quy_dinh_Tien_gui_Co_ky_han_Tai_quay.md
+    document_code: SHB-TGCKH-TAI-QUAY
+    title: Quy định giao dịch tiền gửi có kỳ hạn tại quầy SHB
+    corpus_type: INTERNAL_POLICY
+    owner_unit: SHB
+    effective_from: 2026-07-18
+    date_basis: CORPUS_SNAPSHOT

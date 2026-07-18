@@ -1,0 +1,50 @@
+{
+  "pipeline": {
+    "file_count": 19,
+    "classification_counts": {
+      "CONSOLIDATED": 5,
+      "AMENDMENT": 6,
+      "ORIGINAL": 8
+    },
+    "original_clause_count": 609,
+    "amendment_article_chunk_count": 42,
+    "amendment_action_chunk_count": 39,
+    "amendment_fallback_article_chunk_count": 3,
+    "agent_decision_count": 42,
+    "operation_count": 106,
+    "application_counts": {
+      "APPLIED": 105,
+      "NO_CHANGE": 1
+    },
+    "agent_issue_count": 21,
+    "review_required_count": 0,
+    "review_issue_count": 21,
+    "stored_clause_count": 701,
+    "stored_version_count": 753,
+    "relation_count": 105,
+    "content_rewrite_counts": {
+      "REWRITTEN": 52,
+      "SKIPPED": 53,
+      "NO_CHANGE": 1
+    },
+    "source_chunk_count": 1258
+  },
+  "database": {
+    "run_id": "e550b0ad-53ba-4e5d-b0af-8d785416730a",
+    "document_count": 19,
+    "chunk_count": 1258,
+    "clause_count": 701,
+    "version_count": 753,
+    "operation_count": 106,
+    "resolution_step_count": 182
+  },
+  "database_counts": {
+    "clause_documents": 21,
+    "legal_chunks": 1258,
+    "clauses": 719,
+    "clause_versions": 771,
+    "clause_relations": 105,
+    "amendment_operations": 106,
+    "amendment_resolution_steps": 182
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "document": "TT42-2018",
+    "article": "chunk:TT42-2018-D2:001",
+    "issue": "Không resolve được target: Thay thế biểu số 01 và biểu số 02 ban hành kèm theo Thông tư số 24/2015/TT-NHNN bằng biểu số 01 và biểu số 02 ban hành kèm theo Thông tư này."
+  },
+  {
+    "document": "TT6-2023",
+    "issue": "TT6-2023-D1: LLM action chunking invalid after repair: source_point_no does not match start marker: expected B, got None"
+  },
+  {
+    "document": "TT6-2023",
+    "article": "TT6-2023-D1",
+    "issue": "Không resolve được target: Sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN"
+  },
+  {
+    "document": "TT6-2023",
+    "article": "TT6-2023-D1",
+    "issue": "Thiếu nội dung sau sửa đổi: 1. Sửa đổi, bổ sung điểm c khoản 6 và bổ sung khoản 12 Điều 2 như sau:"
+  },
+  {
+    "document": "TT6-2023",
+    "article": "TT6-2023-D1",
+    "issue": "Thiếu nội dung sau sửa đổi: 6. Sửa đổi, bổ sung khoản 1, điểm a, điểm b, điểm c, điểm e và điểm g khoản 2 Điều 22 như sau:"
+  },
+  {
+    "document": "TT6-2023",
+    "article": "TT6-2023-D1",
+    "issue": "Thiếu nội dung sau sửa đổi: 9. Sửa đổi, bổ sung khoản 2 và bổ sung khoản 5 vào Điều 26 như sau:"
+  },
+  {
+    "document": "TT6-2023",
+    "article": "TT6-2023-D1",
+    "issue": "Thiếu nội dung sau sửa đổi: 10. Sửa đổi, bổ sung khoản 1, khoản 4 và khoản 5 Điều 27 như sau:"
+  },
+  {
+    "document": "TT6-2023",
+    "article": "chunk:TT6-2023-D4:002",
+    "issue": "Thiếu nội dung sau sửa đổi: 2. Đối với các thỏa thuận cho vay, hợp đồng tín dụng được ký kết trước ngày Thông tư này có hiệu lực thi hành, tổ chức tín dụng và khách hàng tiếp tục thực hiện các nội dung trong "
+  },
+  {
+    "document": "TT12-2024",
+    "issue": "TT12-2024-D1: LLM action chunking invalid after repair: source_point_no does not match start marker: expected A, got None"
+  },
+  {
+    "document": "TT12-2024",
+    "article": "TT12-2024-D1",
+    "issue": "Không resolve được target: Sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN"
+  },
+  {
+    "document": "TT12-2024",
+    "article": "TT12-2024-D1",
+    "issue": "Thiếu nội dung sau sửa đổi: 1. Sửa đổi, bổ sung khoản 1 và bổ sung khoản 13, khoản 14 Điều 2 như Sau: :"
+  },
+  {
+    "document": "TT12-2024",
+    "article": "TT12-2024-D1",
+    "issue": "Thiếu nội dung sau sửa đổi: 6. Sửa đổi, bổ sung điểm b(ii) khoản 2, điểm c(ii) khoản 2 và bổ sung- điểm c(iv) khoản 2 Điều 22 Thông tư số 39/2016/TT-NHNN đã được sửa đổi, bổ sung bởi điểm c, d khoản 6 Điều 1 "
+  },
+  {
+    "document": "TT12-2024",
+    "article": "TT12-2024-D1",
+    "issue": "Thiếu nội dung sau sửa đổi: .. 8, Sửa đổi, bổ sung khoản 1, khoản 3 và bổ sung khoản 5, khoản 6, khoản 7 Điều 26 như sau:"
+  },
+  {
+    "document": "TT12-2024",
+    "article": "TT12-2024-D4",
+    "issue": "ACTION_RECONCILIATION_MISMATCH: action=2, article=1, selected=action"
+  },
+  {
+    "document": "TT29-2026",
+    "issue": "TT29-2026-D9: LLM action chunking invalid after repair: uncovered nonblank lines: 2"
+  },
+  {
+    "document": "TT29-2026",
+    "article": "TT29-2026-D1",
+    "issue": "ACTION_RECONCILIATION_MISMATCH: action=1, article=0, selected=article"
+  },
+  {
+    "document": "TT29-2026",
+    "article": "TT29-2026-D1",
+    "issue": "Một nội dung mới ánh xạ tới nhiều target; cần reviewer: Bổ sung khoản 3 vào sau khoản 2 Điều 1 Thông tư số 39/2016/TT-NHNN"
+  },
+  {
+    "document": "TT29-2026",
+    "article": "TT29-2026-D5",
+    "issue": "ACTION_RECONCILIATION_MISMATCH: action=1, article=0, selected=article"
+  },
+  {
+    "document": "TT29-2026",
+    "article": "TT29-2026-D5",
+    "issue": "Một nội dung mới ánh xạ tới nhiều target; cần reviewer: Bổ sung điểm h vào sau điểm g khoản 2 Điều 22 Thông tư số 39/2016/TT-NHNN"
+  },
+  {
+    "document": "TT29-2026",
+    "article": "TT29-2026-D9",
+    "issue": "Thiếu nội dung sau sửa đổi: a) Khoản 5 Điều 1 Thông tư số 06/2023/TT-NHNN sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy đ"
+  },
+  {
+    "document": "TT29-2026",
+    "article": "TT29-2026-D9",
+    "issue": "Thiếu nội dung sau sửa đổi: b) Điểm b khoản 1 Điều 1 Thông tư số 12/2024/TT-NHNN sửa đổi, bổ sung một số điều của Thông tư số 39/2016/TT-NHNN ngày 30 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Na"
+  }
+]

@@ -3,7 +3,7 @@ import { getTimeline } from "./api";
 import type { TimelineEntry, VersionStatus } from "./types";
 
 const DOT: Record<VersionStatus, string> = {
-  ACTIVE: "#34d399", SUPERSEDED: "#fbbf24", REPEALED: "#f87171", PENDING: "#c084fc", INVALID: "#f87171",
+  ACTIVE: "#34d399", SUPERSEDED: "#fbbf24", REPEALED: "#f87171", SUSPENDED: "#fb7185", PENDING: "#c084fc", INVALID: "#f87171",
 };
 
 export function Timeline({ clauseKey }: { clauseKey: string }) {
@@ -15,7 +15,7 @@ export function Timeline({ clauseKey }: { clauseKey: string }) {
   return (
     <div className="tl">
       <div style={{ marginBottom: 16, color: "var(--text-dim)" }}>
-        Điều khoản <code>{clauseKey}</code>
+        Đơn vị pháp lý <code>{clauseKey}</code>
       </div>
       {entries.map((e) => (
         <div key={e.version_no} className="tl-item">

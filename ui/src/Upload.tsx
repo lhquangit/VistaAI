@@ -59,7 +59,7 @@ export function Upload() {
         </div>
         {error && <p style={{ color: "var(--danger)", marginTop: 10 }}>Lỗi: {error}</p>}
         <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 10 }}>
-          Chạy <b>SAG ingest</b> + <b>Clause Extractor & versioning</b> — không chỉ ingest SAG.
+          Chạy <b>SAG ingest</b> + <b>trích xuất và quản lý phiên bản</b> — không chỉ ingest SAG.
         </p>
       </div>
 
@@ -76,7 +76,7 @@ export function Upload() {
             Cấu trúc Điều – Khoản – Điểm ({result.clauses_extracted.length})
           </h4>
           <table className="tbl" style={{ marginBottom: 18 }}>
-            <thead><tr><th>Clause key</th><th>Vị trí</th><th>Trạng thái</th><th>Nội dung</th></tr></thead>
+            <thead><tr><th>Mã đơn vị</th><th>Vị trí</th><th>Trạng thái</th><th>Nội dung</th></tr></thead>
             <tbody>
               {result.clauses_extracted.map((c) => (
                 <tr key={c.clause_key}>

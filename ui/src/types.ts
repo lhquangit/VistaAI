@@ -1,7 +1,7 @@
 // Khớp docs/api-contract.md — nguồn sự thật.
 
 export type VersionStatus =
-  | "PENDING" | "ACTIVE" | "SUPERSEDED" | "REPEALED" | "INVALID";
+  | "PENDING" | "ACTIVE" | "SUPERSEDED" | "REPEALED" | "SUSPENDED" | "INVALID";
 
 export type RelationType =
   | "REFERENCES" | "AMENDS" | "SUPERSEDES" | "PARTIALLY_SUPERSEDES" | "REPEALS"

@@ -12,7 +12,7 @@ export function ClauseList({ onSelect }: { onSelect: (clauseKey: string) => void
       <table className="tbl">
         <thead>
           <tr>
-            <th>Clause key</th>
+            <th>Mã đơn vị</th>
             <th>Văn bản</th>
             <th>Vị trí</th>
             <th>Phiên bản</th>

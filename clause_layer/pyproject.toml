@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vistaai-clause-layer"
+version = "0.2.0"
+description = "Deterministic legal hierarchy and amendment versioning for VistaAI"
+requires-python = ">=3.11"
+dependencies = ["psycopg[binary]>=3.2,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["clause_layer*"]
+
+[tool.setuptools.package-data]
+clause_layer = ["migrations/*.sql"]
