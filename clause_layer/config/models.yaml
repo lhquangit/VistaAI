@@ -1,0 +1,52 @@
+# Model-hub registry — the deploying business edits this to add/switch models.
+# Secrets NEVER live here: each entry names an env var holding its API key.
+#
+# End users pick a CHAT model at runtime (UI dropdown / model_id in the request).
+# The EMBEDDING model is deploy-time fixed (default_embedding): the clause index
+# is built with one embedding space, so switching it requires a re-index.
+#
+# A model works "via API" or "local" purely by base_url — e.g. Ollama/vLLM/LM
+# Studio expose an OpenAI-compatible endpoint on localhost.
+
+default_chat: fpt-deepseek        # runtime default when a request omits model_id
+default_embedding: fpt-embed      # fixed; changing it needs re-indexing the store
+
+models:
+  # --- FPT AI Inference (default; API) ---
+  - id: fpt-deepseek
+    label: FPT · DeepSeek V4 Flash
+    provider: openai_compatible
+    base_url: https://mkp-api.fptcloud.com
+    api_key_env: FPT_API_KEY
+    chat_model: DeepSeek-V4-Flash
+
+  - id: fpt-embed
+    label: FPT · Vietnamese Embedding
+    provider: openai_compatible
+    base_url: https://mkp-api.fptcloud.com
+    api_key_env: FPT_API_KEY
+    embedding_model: Vietnamese_Embedding
+
+  # --- Local model (no key needed; Ollama's OpenAI-compatible endpoint) ---
+  - id: ollama-local
+    label: Local · Ollama (qwen2.5)
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_API_KEY      # any value; local servers ignore it
+    chat_model: qwen2.5
+
+  # --- OpenAI (API) ---
+  - id: openai-gpt4o
+    label: OpenAI · GPT-4o
+    provider: openai_compatible
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    chat_model: gpt-4o
+    embedding_model: text-embedding-3-small
+
+  # --- Anthropic (API; chat only — no embeddings) ---
+  - id: anthropic-sonnet
+    label: Anthropic · Claude Sonnet
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    chat_model: claude-sonnet-5

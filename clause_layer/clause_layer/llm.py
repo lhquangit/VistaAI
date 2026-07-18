@@ -1,21 +1,18 @@
-"""LLM client — FPT AI Inference (OpenAI-compatible).
+"""LLM facade — delegates to the model-hub (see ``modelhub/``).
 
-Docs: https://ai-docs.fptcloud.com/api-reference/ai-marketplace
-  base_url = https://mkp-api.fptcloud.com  · auth = Bearer  · endpoint /chat/completions
+Kept as a thin, stable surface so callers (``extract/frame.py`` → ``chat_json``,
+``store.py`` → ``embed``) and tests (which inject ``chat_fn``/``chat_json``) don't
+change. The actual backend — FPT, OpenAI, a local Ollama/vLLM model, Anthropic —
+is chosen from ``config/models.yaml`` at deploy time and per-request at runtime.
 
-Cấu hình qua .env:
-  FPT_API_KEY   (bắt buộc)
-  FPT_BASE_URL  (mặc định https://mkp-api.fptcloud.com)
-  FPT_MODEL     (id model, vd 'SaoLa-Llama3.1-planner' — lấy từ dashboard FPT)
-
-Mọi hàm nhận `chat_fn` injectable → test offline không cần API key.
+``model_id`` (optional) selects a registered CHAT model; omit it for the default.
+Embeddings always use the deploy-time-fixed embedding model (the index is built
+with one embedding space).
 """
 from __future__ import annotations
 
 import json
-import os
 import re
-from functools import lru_cache
 
 try:  # tự nạp .env nếu có (tiện cho dev; test inject chat_fn nên không cần)
     from dotenv import find_dotenv, load_dotenv
@@ -24,37 +21,21 @@ try:  # tự nạp .env nếu có (tiện cho dev; test inject chat_fn nên khô
 except ImportError:
     pass
 
-DEFAULT_BASE_URL = "https://mkp-api.fptcloud.com"
-
-
-@lru_cache(maxsize=1)
-def _client():
-    from openai import OpenAI  # import trễ để test injectable không cần key
-    key = os.environ.get("FPT_API_KEY")
-    if not key:
-        raise RuntimeError("Thiếu FPT_API_KEY trong môi trường (.env).")
-    return OpenAI(api_key=key, base_url=os.getenv("FPT_BASE_URL", DEFAULT_BASE_URL))
+DEFAULT_BASE_URL = "https://mkp-api.fptcloud.com"  # kept for reference/back-compat
 
 
 def chat(system: str, user: str, *, model: str | None = None, temperature: float = 0.0) -> str:
-    """Gọi FPT chat/completions, trả nội dung text."""
-    mdl = model or os.environ.get("FPT_MODEL")
-    if not mdl:
-        raise RuntimeError("Thiếu FPT_MODEL trong môi trường (.env).")
-    resp = _client().chat.completions.create(
-        model=mdl,
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        temperature=temperature,
-        stream=False,
-    )
-    return resp.choices[0].message.content or ""
+    """Chat completion via the active/selected model. ``model`` = a hub model_id."""
+    from .modelhub import get_hub
+
+    return get_hub().chat(system, user, model_id=model, temperature=temperature)
 
 
 def embed(texts: list[str], *, model: str | None = None) -> list[list[float]]:
-    """Nhúng danh sách text qua FPT embeddings (mặc định Vietnamese_Embedding)."""
-    mdl = model or os.environ.get("FPT_EMBEDDING_MODEL", "Vietnamese_Embedding")
-    resp = _client().embeddings.create(model=mdl, input=texts)
-    return [d.embedding for d in resp.data]
+    """Embed via the deploy-time embedding model (``model`` normally left None)."""
+    from .modelhub import get_hub
+
+    return get_hub().embed(texts, model_id=model)
 
 
 def parse_json(text: str) -> dict:
