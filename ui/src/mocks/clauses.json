@@ -1,0 +1,33 @@
+[
+  {
+    "clause_key": "TT10-2024-D8-K2",
+    "document": "TT10/2024",
+    "article_no": "8",
+    "clause_no": "2",
+    "point_no": null,
+    "versions": [
+      { "version_no": 1, "status": "SUPERSEDED", "effective_from": "2024-01-01", "effective_to": "2026-07-01" },
+      { "version_no": 2, "status": "ACTIVE", "effective_from": "2026-07-01", "effective_to": null }
+    ]
+  },
+  {
+    "clause_key": "A-D3-K2",
+    "document": "Quy định A",
+    "article_no": "3",
+    "clause_no": "2",
+    "point_no": null,
+    "versions": [
+      { "version_no": 1, "status": "ACTIVE", "effective_from": "2023-06-01", "effective_to": null }
+    ]
+  },
+  {
+    "clause_key": "REG-B-D3-K1",
+    "document": "Quy định B",
+    "article_no": "3",
+    "clause_no": "1",
+    "point_no": null,
+    "versions": [
+      { "version_no": 1, "status": "ACTIVE", "effective_from": "2025-01-01", "effective_to": null }
+    ]
+  }
+]

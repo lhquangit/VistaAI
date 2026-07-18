@@ -1,0 +1,11 @@
+{
+  "answer": "Hồ sơ doanh nghiệp được xử lý trong 3 ngày (hiệu lực từ 2026-07-01).",
+  "citations": [
+    { "document": "TT10/2024", "clause_key": "TT10-2024-D8-K2", "article_no": "8", "clause_no": "2", "point_no": null, "version_no": 2, "chunk_id": "sag-chunk-abc123" }
+  ],
+  "warnings": [],
+  "evidence": [
+    { "clause_key": "TT10-2024-D8-K2", "version_no": 2, "content": "Hồ sơ doanh nghiệp được xử lý trong 3 ngày.", "effective_from": "2026-07-01", "effective_to": null, "status": "ACTIVE" }
+  ],
+  "mode": "extended"
+}

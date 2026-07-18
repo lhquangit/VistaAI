@@ -36,7 +36,7 @@
 | DB dùng chung | **PostgreSQL 16 + pgvector** | SAG production DB; bảng clause nằm cùng Postgres này. |
 | Clause layer | **FastAPI (Python 3.11)** service riêng | Không sửa lõi SAG; gọi qua `DataEngine`/REST. |
 | LLM | **Claude** (`claude-sonnet-5` mặc định, `claude-opus-4-8` khi cần) qua Anthropic SDK, **structured output bằng tool-use** | Extraction, answer, conflict compare. |
-| Demo UI (graph/timeline) | **React + Vite + cytoscape.js** (trang độc lập) | Đọc thẳng bảng clause; không đụng frontend SAG. |
+| Demo UI (chatbot + upload + graph/timeline) | **React + Vite + cytoscape.js** (trang độc lập) | Gọi API của clause_layer. **Chatbot dùng `/ask` của mình** (không dùng chatbot SAG). **Upload dùng `POST /ingest` của mình** chạy SAG ingest + clause pipeline (không dùng upload SAG vì nó không điền bảng clause). Không đụng frontend SAG. |
 | Benchmark | Script Python + `pandas` | Sinh báo cáo CSV/Markdown. |
 
 **Ngôn ngữ:** tài liệu tiếng Việt → cấu hình prompt tiếng Việt cho extraction/answer; parse PDF/Word bằng MarkItDown (mặc định của SAG).

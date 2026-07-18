@@ -1,0 +1,18 @@
+[
+  {
+    "version_no": 1,
+    "content": "Hồ sơ doanh nghiệp được xử lý trong 5 ngày.",
+    "effective_from": "2024-01-01",
+    "effective_to": "2026-07-01",
+    "status": "SUPERSEDED",
+    "created_by_document": "TT10/2024"
+  },
+  {
+    "version_no": 2,
+    "content": "Hồ sơ doanh nghiệp được xử lý trong 3 ngày.",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "status": "ACTIVE",
+    "created_by_document": "TT sửa đổi/2026"
+  }
+]

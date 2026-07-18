@@ -1,0 +1,16 @@
+{
+  "document_code": "TT sửa đổi/2026",
+  "status": "DONE",
+  "clauses_extracted": [
+    { "clause_key": "TT10-2024-D8-K2", "article_no": "8", "clause_no": "2", "point_no": null, "content": "Hồ sơ doanh nghiệp được xử lý trong 3 ngày.", "status": "ACTIVE" },
+    { "clause_key": "TT10-2024-D8-K2-B", "article_no": "8", "clause_no": "2", "point_no": "b", "content": "Điểm b (nội dung mới).", "status": "ACTIVE" }
+  ],
+  "operations": [
+    { "operation": "AMEND", "target_clause_key": "TT10-2024-D8-K2", "effective_from": "2026-07-01" },
+    { "operation": "PARTIALLY_REPLACE", "target_clause_key": "TT10-2024-D8-K2-B", "effective_from": "2026-07-01" },
+    { "operation": "REFERENCE", "target_clause_key": "TT10-2024-D8-K2", "effective_from": null }
+  ],
+  "issues": [
+    { "clause_key": "TT10-2024-D8-K5", "type": "DATA_NEEDS_REVIEW", "detail": "Cụm từ cần thay xuất hiện 2 lần — cần kiểm tra thủ công." }
+  ]
+}
