@@ -9,17 +9,29 @@ import tempfile
 import uuid
 from collections import Counter
 from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import llm
 from .analyze import analyze
+from .extract import frame as frame_mod
 from .extract.clause import Clause, extract_clauses
 from .extract.doctype import AMENDMENT, classify_doc
 from .gap import Gap
+from .modelhub import get_hub
 from .parse import parse_document
 from .store import ClauseStore
+
+
+def _bound_frame(model_id: str | None):
+    """Provision-frame extractor bound to the chosen chat model (runtime picker)."""
+    if not model_id:
+        return frame_mod.extract_frame
+    return partial(frame_mod.extract_frame,
+                   chat_json=lambda s, u: llm.chat_json(s, u, model=model_id))
 
 ROOT = Path(__file__).resolve().parents[2]  # vaic-2026/
 SHB_DIR = ROOT / "raw_data" / "shb"
@@ -82,11 +94,23 @@ def _serialize(g: Gap, new_doc: str) -> dict:
     }
 
 
+@app.get("/models")
+async def models_endpoint():
+    """Registered models for the runtime picker (no secrets)."""
+    hub = get_hub()
+    return {"default_chat": hub.default_chat_id,
+            "default_embedding": hub.default_embedding_id,
+            "models": hub.list_models()}
+
+
 @app.post("/analyze")
 async def analyze_endpoint(
     file: UploadFile | None = File(default=None),
     document_code: str = Form(default="Thông tư mẫu 2026"),
+    model_id: str | None = Form(default=None),
 ):
+    if model_id and not get_hub().has(model_id):
+        return {"status": "ERROR", "reason": f"model_id không có trong registry: {model_id}"}
     # nguồn thông tư mới: file upload hoặc mẫu mặc định
     if file is not None:
         suffix = Path(file.filename or "reg.pdf").suffix or ".pdf"
@@ -100,7 +124,7 @@ async def analyze_endpoint(
     parsed_text = parse_document(src)
     new_clauses = extract_clauses(parsed_text, new_slug)
     analyzable = [c for c in new_clauses if c.content.strip() and c.level != "article"]
-    gaps = analyze(new_clauses, app.state.store, limit=20)
+    gaps = analyze(new_clauses, app.state.store, limit=20, extract_frame=_bound_frame(model_id))
 
     sev = Counter(g.severity for g in gaps)
     return {
@@ -130,6 +154,7 @@ async def ingest_endpoint(
     file: UploadFile | None = File(default=None),
     document_code: str = Form(default="Thông tư mới"),
     effective_from: str | None = Form(default=None),
+    model_id: str | None = Form(default=None),
 ):
     """Route an uploaded circular by type: REGULAR (compare vs internal) vs
     AMENDMENT ("sửa đổi, bổ sung" → find parent, apply delta, re-compare).
@@ -145,9 +170,12 @@ async def ingest_endpoint(
     else:
         src = str(DEFAULT_NEW_REG)
 
+    if model_id and not get_hub().has(model_id):
+        return {"status": "ERROR", "reason": f"model_id không có trong registry: {model_id}"}
     text = parse_document(src)
     cls = classify_doc(text)  # regex-first classification (no LLM needed)
     eff = _parse_date(effective_from)
+    bound_frame = _bound_frame(model_id)
 
     try:
         from . import amend, circular, db, store_db
@@ -164,7 +192,8 @@ async def ingest_endpoint(
         with db.get_conn() as conn:
             res = amend.process_amendment(
                 conn, parent_code=cls.parent_code, amendment_doc_code=document_code,
-                amendment_blocks=blocks, internal_store=app.state.store, effective_from=eff)
+                amendment_blocks=blocks, internal_store=app.state.store, effective_from=eff,
+                extract_frame=bound_frame)
         res["doc_type"] = AMENDMENT
         if res.get("gaps"):
             res["gaps"] = [_serialize(g, document_code) for g in res["gaps"]]
@@ -175,7 +204,7 @@ async def ingest_endpoint(
     reg_clauses = extract_clauses(text, "".join(ch if ch.isalnum() else "-" for ch in slug.upper())[:24].strip("-") or "TT-MOI")
     with db.get_conn() as conn:
         circular.persist_circular(conn, slug, reg_clauses, title=document_code, effective_from=eff)
-        gaps = analyze(reg_clauses, app.state.store, limit=20)
+        gaps = analyze(reg_clauses, app.state.store, limit=20, extract_frame=bound_frame)
         doc_id = store_db.get_document_by_code(conn, slug)["id"]
         sev = Counter(g.severity for g in gaps)
         summary = {"total": len(gaps), "HIGH": sev["HIGH"], "MEDIUM": sev["MEDIUM"], "LOW": sev["LOW"]}
