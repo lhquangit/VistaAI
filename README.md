@@ -91,6 +91,17 @@ models:
 
 ## 4. Chạy hệ thống
 
+### Cách 0 — Một lệnh chạy cả backend + UI (dev)
+
+Sau khi đã tạo `clause_layer/.venv` (cài `requirements.txt`), `ui` đã `npm install`,
+và điền `clause_layer/.env`:
+```bash
+npm install      # 1 lần, ở thư mục gốc — lấy concurrently
+npm run dev      # chạy API (:8100) + UI (:5173) cùng lúc; Ctrl+C tắt cả hai
+```
+> `dev:api` dùng đường dẫn venv Windows (`.venv\Scripts\python.exe`). Trên macOS/Linux
+> đổi thành `.venv/bin/python` trong `package.json`.
+
 ### Cách A — Demo gap detection (tối thiểu, KHÔNG cần Docker/SAG)
 
 Chỉ cần `clause_layer` + `ui` + khóa FPT.
