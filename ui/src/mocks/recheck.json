@@ -1,0 +1,70 @@
+{
+  "new_document": "Thông tư 15/2026/TT-NHNN",
+  "analysis_id": "an-2026-07-18-001",
+  "summary": { "total": 4, "RESOLVED": 2, "OPEN": 1, "NEW": 1 },
+  "gaps": [
+    {
+      "gap_id": "TT15-2026-D5-K2::SHB-TGKH-D3-K1",
+      "gap_type": "CONTRADICTION",
+      "severity": "HIGH",
+      "status": "RESOLVED",
+      "new_reg_clause_key": "TT15-2026-D5-K2",
+      "internal_clause_key": "SHB-TGKH-D3-K1",
+      "new_value": "Kỳ hạn gửi tối thiểu 02 tuần",
+      "internal_value": "Kỳ hạn gửi tối thiểu 02 tuần",
+      "reason": "Bản sửa đã điều chỉnh kỳ hạn tối thiểu về 02 tuần — khớp Thông tư 15/2026.",
+      "remediation_text": "",
+      "citations": [
+        { "side": "internal", "document": "Quy định tiền gửi có kỳ hạn KHTC tại SHB (bản sửa)", "clause_key": "SHB-TGKH-D3-K1", "version_no": 3 },
+        { "side": "new_regulation", "document": "Thông tư 15/2026/TT-NHNN", "clause_key": "TT15-2026-D5-K2" }
+      ]
+    },
+    {
+      "gap_id": "TT15-2026-D8-K1::MISSING",
+      "gap_type": "MISSING",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "new_reg_clause_key": "TT15-2026-D8-K1",
+      "internal_clause_key": null,
+      "new_value": "Bắt buộc xác thực 2 lớp cho giao dịch trên ngân hàng điện tử",
+      "internal_value": null,
+      "reason": "Bản sửa vẫn chưa bổ sung điều khoản xác thực 2 lớp.",
+      "remediation_text": "Bổ sung Điều mới: Mọi giao dịch trên ngân hàng điện tử phải áp dụng xác thực 2 lớp (OTP/Soft-OTP) theo Điều 8 Thông tư 15/2026/TT-NHNN.",
+      "citations": [
+        { "side": "new_regulation", "document": "Thông tư 15/2026/TT-NHNN", "clause_key": "TT15-2026-D8-K1" }
+      ]
+    },
+    {
+      "gap_id": "TT15-2026-D11-K2::SHB-TKTT-D2-K4",
+      "gap_type": "STALE_REF",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "new_reg_clause_key": "TT15-2026-D11-K2",
+      "internal_clause_key": "SHB-TKTT-D2-K4",
+      "new_value": "Áp dụng theo Thông tư 15/2026",
+      "internal_value": "Dẫn chiếu Thông tư 15/2026/TT-NHNN",
+      "reason": "Bản sửa đã cập nhật dẫn chiếu sang Thông tư 15/2026.",
+      "remediation_text": "",
+      "citations": [
+        { "side": "internal", "document": "Điều kiện mở và sử dụng TKTT tại SHB (bản sửa)", "clause_key": "SHB-TKTT-D2-K4", "version_no": 2 },
+        { "side": "new_regulation", "document": "Thông tư 15/2026/TT-NHNN", "clause_key": "TT15-2026-D11-K2" }
+      ]
+    },
+    {
+      "gap_id": "TT15-2026-D5-K3::SHB-TGKH-D3-K2",
+      "gap_type": "CONTRADICTION",
+      "severity": "MEDIUM",
+      "status": "NEW",
+      "new_reg_clause_key": "TT15-2026-D5-K3",
+      "internal_clause_key": "SHB-TGKH-D3-K2",
+      "new_value": "Lãi suất rút trước hạn tối đa bằng lãi suất không kỳ hạn",
+      "internal_value": "Lãi suất rút trước hạn 0,5%/năm",
+      "reason": "Bản sửa thêm nội dung lãi suất rút trước hạn nhưng vượt mức Thông tư cho phép — phát sinh điểm lệch mới.",
+      "remediation_text": "Điều 3.2: Lãi suất áp dụng khi rút trước hạn tối đa bằng lãi suất tiền gửi không kỳ hạn, theo Điều 5 Thông tư 15/2026/TT-NHNN.",
+      "citations": [
+        { "side": "internal", "document": "Quy định tiền gửi có kỳ hạn KHTC tại SHB (bản sửa)", "clause_key": "SHB-TGKH-D3-K2", "version_no": 3 },
+        { "side": "new_regulation", "document": "Thông tư 15/2026/TT-NHNN", "clause_key": "TT15-2026-D5-K3" }
+      ]
+    }
+  ]
+}

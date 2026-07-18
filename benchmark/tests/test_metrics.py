@@ -34,9 +34,9 @@ def test_effective_version_miss_when_old_version():
 
 def test_effective_version_uses_effective_clause_target():
     # câu cross-ref: chấm ở clause đích, không phải clause nguồn [0]
-    r = resp(evidence=[ev("A-D3-K2", 1), ev("TT10-2024-D8-K2", 2)])
+    r = resp(evidence=[ev("QD-A-D3-K2", 1), ev("TT10-2024-D8-K2", 2)])
     gold = {
-        "expected_clause_keys": ["A-D3-K2", "TT10-2024-D8-K2"],
+        "expected_clause_keys": ["QD-A-D3-K2", "TT10-2024-D8-K2"],
         "effective_clause": "TT10-2024-D8-K2",
         "expected_effective_version": 2,
     }
@@ -62,27 +62,27 @@ def test_superseded_excluded_fail_when_forbidden_present():
 
 # ---- reference_following ----
 def test_reference_following_pass():
-    r = resp(evidence=[ev("A-D3-K2", 1), ev("TT10-2024-D8-K2", 2)])
+    r = resp(evidence=[ev("QD-A-D3-K2", 1), ev("TT10-2024-D8-K2", 2)])
     gold = {"reference_targets": ["TT10-2024-D8-K2"]}
     assert m.reference_following(r, gold) is True
 
 
 def test_reference_following_fail_target_missing():
-    r = resp(evidence=[ev("A-D3-K2", 1)])
+    r = resp(evidence=[ev("QD-A-D3-K2", 1)])
     gold = {"reference_targets": ["TT10-2024-D8-K2"]}
     assert m.reference_following(r, gold) is False
 
 
 # ---- recall_at_k / citation ----
 def test_recall_at_k_partial():
-    r = resp(evidence=[ev("A-D3-K2", 1)])
-    gold = {"expected_clause_keys": ["A-D3-K2", "TT10-2024-D8-K2"]}
+    r = resp(evidence=[ev("QD-A-D3-K2", 1)])
+    gold = {"expected_clause_keys": ["QD-A-D3-K2", "TT10-2024-D8-K2"]}
     assert m.recall_at_k(r, gold) == 0.5
 
 
 def test_citation_accuracy():
-    r = resp(citations=[cit("A-D3-K2"), cit("WRONG")])
-    gold = {"expected_clause_keys": ["A-D3-K2"]}
+    r = resp(citations=[cit("QD-A-D3-K2"), cit("WRONG")])
+    gold = {"expected_clause_keys": ["QD-A-D3-K2"]}
     assert m.citation_accuracy(r, gold) == 0.5
 
 

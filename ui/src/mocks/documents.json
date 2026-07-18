@@ -1,0 +1,12 @@
+[
+  {
+    "doc_slug": "SHB-TGKH",
+    "document": "Quy định tiền gửi có kỳ hạn KHTC tại SHB",
+    "clause_count": 3,
+    "clauses": [
+      { "clause_key": "SHB-TGKH-D1", "document": "Quy định tiền gửi có kỳ hạn KHTC tại SHB", "doc_slug": "SHB-TGKH", "article_no": "1", "clause_no": null, "point_no": null, "level": "article", "content": "Giải thích từ ngữ" },
+      { "clause_key": "SHB-TGKH-D2-K3", "document": "Quy định tiền gửi có kỳ hạn KHTC tại SHB", "doc_slug": "SHB-TGKH", "article_no": "2", "clause_no": "3", "point_no": null, "level": "clause", "content": "Kỳ hạn gửi tiền theo thỏa thuận giữa Khách hàng và SHB." },
+      { "clause_key": "SHB-TGKH-D3-K2", "document": "Quy định tiền gửi có kỳ hạn KHTC tại SHB", "doc_slug": "SHB-TGKH", "article_no": "3", "clause_no": "2", "point_no": null, "level": "clause", "content": "Lãi suất tiền gửi do SHB quy định từng thời kỳ." }
+    ]
+  }
+]

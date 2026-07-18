@@ -35,8 +35,18 @@ A tách Điều–Khoản–Điểm, trả **danh sách clause phẳng** kèm đ
 ```
 **B làm:** `clause_key = f(document_code, article, clause, point)` → vd `TT10-2024-D8-K2`. Tạo `Clause` nếu chưa có; tạo `ClauseVersion(version_no=1, status=ACTIVE|PENDING, change_type=ORIGINAL)`.
 
-> **Quy ước `clause_key` (B sở hữu, code sinh):** `<DOC>-D<article>[-K<clause>][-<POINT hoa>]`.
-> Ví dụ: Điều 8 → `TT10-2024-D8`; Khoản 2 → `...-D8-K2`; Điểm b → `...-D8-K2-B`.
+> ### Quy ước đặt tên (B sở hữu, code sinh — bất biến)
+>
+> **`document_code` → `doc_slug`:**
+> - `document_code` (người đọc): A giữ nguyên cách văn bản tự xưng — `TT10/2024`, `Quy định A`, `Basel III`.
+> - `doc_slug` (dùng trong key): B chuẩn hoá **một lần**, đăng ký vào bảng `documents` (cùng văn bản → luôn cùng slug):
+>   bỏ dấu tiếng Việt → HOA → thay ký tự không phải `[A-Z0-9]` bằng `-` → gộp `-` → trim. B được rút gọn thủ công cho ngắn.
+>   Ví dụ: `TT10/2024`→`TT10-2024`; `Quy định A`→`QD-A`; `Basel III`→`BASEL3`.
+>
+> **`clause_key = <doc_slug>-D<Điều>[-K<Khoản>][-<Điểm HOA>]`** — chỉ ghép tầng có thật; Điểm viết hoa (a→A):
+> - Điều 8 → `TT10-2024-D8` · Khoản 2 Điều 8 → `TT10-2024-D8-K2` · Điểm b → `TT10-2024-D8-K2-B`.
+> - Ca đặc biệt: "Điều 8a" → `D8A`; văn bản phi số chuẩn → slug đăng ký (`BASEL3`).
+> - Sinh deterministic từ bộ `(doc_slug, article_no, clause_no, point_no)`; A KHÔNG tự chế `clause_key`.
 
 ---
 

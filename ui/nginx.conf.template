@@ -1,0 +1,12 @@
+# Phục vụ SPA tĩnh trên cổng ${PORT} (Railway cấp động; local mặc định 80).
+# UI gọi API qua VITE_API_BASE tuyệt đối → không cần proxy /api ở đây.
+server {
+    listen ${PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

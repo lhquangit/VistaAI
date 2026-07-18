@@ -5,6 +5,24 @@
 > Nguồn: `specs/SPEC.md`, `TOPIC.md` (§9 DDL, §11 Resolver, §13 Conflict), `docs/api-contract.md`.
 > Tập task (map sang `tasks/todo.md`): T0, T1, T2, T5, T6, T7, T10, T12, T14, T17 + 2 task API đọc.
 
+## ⭐ TRỤC v2 — Gap Detection (đọc trước tiên)
+
+Lõi đổi sang **phát hiện điểm lệch** thông tư mới ↔ nội bộ. Nền versioning (schema, Resolver, transaction) **tái dùng nguyên**, phục vụ so lệch + vòng re-check cấp điều khoản (QĐ-1). **`/ask` chatbot đóng băng.**
+
+**ĐỔI:**
+- **T14 Conflict Detector → G1 Gap Classifier** (nội-bộ ↔ thông-tư, 3 loại + severity).
+- **Đường găng mới:** T2 schema → T6 Resolver → **G1 → G2** (thay cho T7 `/ask`).
+
+**MỚI (Track B):**
+- **G1 [P0][B] Gap Classifier core** ⭐ ✅ DONE — nhận provision-frame (từ A) của clause thông-tư + ứng viên nội-bộ → **code** so frame → CONTRADICTION/MISSING/STALE_REF + severity **bảng luật** (SPEC §0.10). **Precision-first** (QĐ-2): mơ hồ → `needs_review`. **10 unit test xanh** (quy đổi đơn vị thời gian, RATE→HIGH, STALE_REF ưu tiên, needs_review, xếp severity). Files: `clause_layer/clause_layer/{frames,gap}.py`, `tests/test_gap.py`. **Còn lại (G2):** cắm provision-frame thật (A-NEW2) + SAG multi sinh ứng viên + wrap vào `/analyze`.
+- **G2 [P0][B] POST /analyze** — nạp thông tư mới → tách clause → mỗi clause: SAG `multi` sinh ứng viên + Resolver + G1 → danh sách gap xếp severity + `analysis_id`. Lưu `gap_analyses`+`gaps`. Files: `main.py`, `analyze.py`, migration `002_gaps.sql`.
+- **G6 [P0][B] Remediation Generator** — LLM viết lại **văn bản điều khoản nội bộ** cho khớp thông tư (giữ số Điều/Khoản + văn phong, chỉ đổi chỗ lệch) → `remediation_text` (AC-G5). Files: `remediation.py`, `tests/test_remediation.py`.
+- **G7 [P0][B] POST /recheck + gap status (cấp điều khoản, QĐ-1)** — upload bản nội bộ đã sửa → **tái ingest → tạo ClauseVersion mới** (tái dùng T5 versioning) → chạy lại gap, đối chiếu theo `gap_id` → OPEN/RESOLVED/NEW (AC-G6). Files: `main.py`, `recheck.py`.
+
+**GIỮ tái dùng:** schema 3 bảng (T2), Effective Version Resolver (T6 ⭐ — chọn bản nội-bộ hiệu lực để so), Versioning transaction (T5 — dùng cho re-ingest bản sửa), read endpoints (T7b), cross-reference (T10 → STALE_REF). **Đóng băng:** `/ask` (T7). Xem `SPEC.md §0.5`.
+
+---
+
 ## Architecture Decisions (Track B)
 - **Code quyết định version, KHÔNG phải LLM.** Resolver là SQL thuần, deterministic (TOPIC.md §11).
 - Mọi thao tác đổi version chạy trong **một transaction** (đóng version cũ + mở version mới nguyên tử).
@@ -40,7 +58,7 @@ B7 reference-following ─┬─ B8 partial supersession ─┬─ B9 conflict �
 **Description:** `git init`, remote origin, `.gitignore` (đã có), `.env.example`, push commit đầu.
 **Acceptance:**
 - [ ] `git remote -v` = https://github.com/rablyubvi/VistaAI.git; `.env` KHÔNG bị track.
-- [ ] `.env.example` có `ANTHROPIC_API_KEY=`, `DATABASE_URL=`.
+- [ ] `.env.example` có `FPT_API_KEY=`, `FPT_MODEL=`, `DATABASE_URL=`.
 - [ ] Push commit đầu (TOPIC.md + specs + tasks + docs + ui + benchmark).
 **Verification:** clone lại về máy khác thấy đủ file; `git status` sạch.
 **Dependencies:** None
@@ -51,6 +69,7 @@ B7 reference-following ─┬─ B8 partial supersession ─┬─ B9 conflict �
 **Description:** `docker compose up` SAG với Postgres+pgvector; ingest thử 1 file tiếng Việt.
 **Acceptance:**
 - [ ] web :3000 + api :8000 chạy; DB là Postgres+pgvector (không SQLite/LanceDB).
+- [ ] **Cấu hình embedding = FPT `Vietnamese_Embedding`** qua env SAG (đã verify `core/config.py` hỗ trợ, OpenAI-compatible): `SAG_EMBEDDING_MODEL=Vietnamese_Embedding`, `SAG_EMBEDDING_BASE_URL=https://mkp-api.fptcloud.com` (⚠️ KHÔNG `/v1`), `SAG_EMBEDDING_API_KEY=<fpt>`, tùy chọn `SAG_EMBEDDING_DIMENSIONS`. Cũng nên trỏ **SAG LLM** (`SAG_LLM_*`) sang FPT cho ingest extraction. Thử 1 lượt để chắc endpoint.
 - [ ] Ingest 1 file tiếng Việt → retrieval `multi` trả chunk có `source_chunk_id`.
 **Verification:** gọi API search SAG trả ≥1 chunk; xem trên web.
 **Dependencies:** None (song song B0)

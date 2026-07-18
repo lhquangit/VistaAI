@@ -79,7 +79,7 @@ cd clause_layer && pytest tests/test_resolver.py::test_superseded_past -q  # ch�
 
 ## Tech stack
 
-Python 3.11 (FastAPI, `zleap-sag`, pytest) · PostgreSQL 16 + pgvector · LLM = **Claude** (`claude-sonnet-5` mặc định, `claude-opus-4-8` khi cần) qua Anthropic SDK với **structured output bằng tool-use** · React + Vite + cytoscape.js cho graph/timeline. `ANTHROPIC_API_KEY` để trong `.env` (đã gitignore).
+Python 3.11 (FastAPI, `zleap-sag`, pytest) · PostgreSQL 16 + pgvector · LLM = **FPT AI Inference** (OpenAI-compatible, base `https://mkp-api.fptcloud.com`, `openai` SDK, model qua `FPT_MODEL`; structured output = prompt JSON + `llm.parse_json`) · React + Vite + cytoscape.js. `FPT_API_KEY` để trong `.env` (đã gitignore).
 
 ## Boundaries
 

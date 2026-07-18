@@ -30,7 +30,7 @@
   as_of_date: "2026-07-17"
   gold:
     answer_contains: "Điều 8"
-    expected_clause_keys: ["A-D3-K2", "TT10-2024-D8-K2"]   # [0]=nguồn, phần còn lại=đích
+    expected_clause_keys: ["QD-A-D3-K2", "TT10-2024-D8-K2"]   # [0]=nguồn, phần còn lại=đích
     reference_targets: ["TT10-2024-D8-K2"]                 # clause đích phải xuất hiện (reference-following)
     effective_clause: "TT10-2024-D8-K2"                    # chấm effective-version ở clause đích
     expected_effective_version: 2
@@ -54,7 +54,7 @@
   as_of_date: "2026-07-17"
   gold:
     answer_contains: "khác"
-    expected_clause_keys: ["TT10-2024-D8-K2", "REG-B-D3-K1"]
+    expected_clause_keys: ["TT10-2024-D8-K2", "QD-B-D3-K1"]
     expected_effective_version: null
     must_exclude_versions: []
     is_conflict: true                    # phải phát cảnh báo CONFLICT
