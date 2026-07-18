@@ -50,3 +50,17 @@ def test_clause_needs_article_context():
     cs = extract_clauses("1.  Nội dung lạc lõng\nĐiều 1.  Mở đầu\n1.  Khoản đúng", "X")
     keys = [c.clause_key for c in cs]
     assert keys == ["X-D1", "X-D1-K1"]
+
+
+def test_markitdown_decoration_is_normalized():
+    # markitdown (Word/PDF → md) hay thêm **đậm**, '#', bullet, và escape '1\\.'
+    variants = [
+        "**Điều 1. Kỳ hạn**\n\n**1.** Nội dung.",     # in đậm
+        "# Điều 1. Kỳ hạn\n\n1. Nội dung.",            # heading
+        "Điều 1. Kỳ hạn\n\n1\\. Nội dung.",            # escaped list marker
+        "Điều 1: Kỳ hạn\n1. Nội dung.",                # dấu hai chấm
+        "- **Điều 1. Kỳ hạn**\n- 1\\. Nội dung.",      # bullet + đậm + escape
+    ]
+    for md in variants:
+        keys = [c.clause_key for c in extract_clauses(md, "T")]
+        assert "T-D1" in keys and "T-D1-K1" in keys, f"thất bại với: {md!r} → {keys}"

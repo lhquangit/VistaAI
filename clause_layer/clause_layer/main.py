@@ -22,7 +22,7 @@ from .extract.clause import Clause, extract_clauses
 from .extract.doctype import AMENDMENT, classify_doc
 from .gap import Gap
 from .modelhub import get_hub
-from .parse import parse_document
+from .parse import ParseError, parse_document, safe_parse
 from .store import ClauseStore
 
 
@@ -121,7 +121,14 @@ async def analyze_endpoint(
         src = str(DEFAULT_NEW_REG)
 
     new_slug = "".join(ch if ch.isalnum() else "-" for ch in document_code.upper())[:24].strip("-") or "TT-MOI"
-    parsed_text = parse_document(src)
+    try:
+        parsed_text = safe_parse(src)
+    except ParseError as exc:
+        # Trả shape GapAnalysis rỗng → UI hiện EmptyState "không đọc được", không 500.
+        return {"new_document": document_code, "analysis_id": "err",
+                "summary": {"total": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0}, "gaps": [],
+                "parsed_chars": 0, "new_clauses_parsed": 0, "new_clauses_analyzed": 0,
+                "error": f"Không đọc được nội dung file: {exc}"}
     new_clauses = extract_clauses(parsed_text, new_slug)
     analyzable = [c for c in new_clauses if c.content.strip() and c.level != "article"]
     gaps = analyze(new_clauses, app.state.store, limit=20, extract_frame=_bound_frame(model_id))
@@ -172,7 +179,10 @@ async def ingest_endpoint(
 
     if model_id and not get_hub().has(model_id):
         return {"status": "ERROR", "reason": f"model_id không có trong registry: {model_id}"}
-    text = parse_document(src)
+    try:
+        text = safe_parse(src)
+    except ParseError as exc:
+        return {"status": "ERROR", "reason": f"Không đọc được nội dung file: {exc}"}
     cls = classify_doc(text)  # regex-first classification (no LLM needed)
     eff = _parse_date(effective_from)
     bound_frame = _bound_frame(model_id)
@@ -211,8 +221,21 @@ async def ingest_endpoint(
         analysis_id = store_db.insert_analysis(conn, doc_id, eff, summary, gaps=gaps)
     return {
         "status": "OK", "doc_type": "REGULAR", "doc_code": slug,
+        "document_code": document_code,
         "analysis_id": analysis_id, "summary": summary,
         "gaps": [_serialize(g, document_code) for g in gaps],
+        # Upload tab (Nạp tài liệu) shape — cấu trúc điều khoản đã trích + cảnh báo.
+        "clauses_extracted": [
+            {"clause_key": c.clause_key, "article_no": c.article_no,
+             "clause_no": c.clause_no, "point_no": c.point_no,
+             "content": c.content, "status": "ACTIVE"}
+            for c in reg_clauses if c.content.strip()
+        ],
+        "operations": [],
+        "issues": [
+            {"clause_key": g.new_reg_clause_key, "type": "DATA_NEEDS_REVIEW", "detail": g.reason}
+            for g in gaps if g.needs_review
+        ],
     }
 
 

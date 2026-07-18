@@ -11,3 +11,15 @@ def parse_document(path: str | Path) -> str:
     from markitdown import MarkItDown
 
     return MarkItDown().convert(str(p)).text_content
+
+
+class ParseError(Exception):
+    """Không đọc được nội dung file (định dạng lạ, thiếu dependency, PDF scan…)."""
+
+
+def safe_parse(path: str | Path) -> str:
+    """parse_document nhưng gói lỗi thành ParseError để endpoint trả sạch (không 500)."""
+    try:
+        return parse_document(path)
+    except Exception as exc:  # markitdown ném FileConversionException, v.v.
+        raise ParseError(str(exc)) from exc

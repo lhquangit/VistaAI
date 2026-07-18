@@ -14,9 +14,25 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-_RE_ARTICLE = re.compile(r"^Điều\s+(\d+[A-Za-zĐđ]?)\s*\.\s*(.*)$")
+# Điều mở đầu bằng "." hoặc ":" (một số văn bản/markitdown dùng dấu hai chấm).
+_RE_ARTICLE = re.compile(r"^Điều\s+(\d+[A-Za-zĐđ]?)\s*[.:]\s*(.*)$")
 _RE_CLAUSE = re.compile(r"^(\d{1,2})\s*\.\s+(.+)$")
 _RE_POINT = re.compile(r"^([a-zđ])\s*\)\s*(.+)$")
+
+# markitdown (Word/PDF → markdown) thêm trang trí phá vỡ regex thô: heading '#',
+# in đậm '**', bullet '-', và escape dấu chấm của "danh sách" ('1\.'). Gỡ trước khi match.
+_RE_MD_UNESCAPE = re.compile(r"\\([.)\-*_])")   # 1\. -> 1. ; a\) -> a)
+
+
+def _strip_md(s: str) -> str:
+    s = re.sub(r"^\s*#{1,6}\s*", "", s)     # ATX heading '# '
+    s = re.sub(r"^\s*>\s*", "", s)          # blockquote '> '
+    s = re.sub(r"^\s*[-+]\s+", "", s)       # bullet '- ' / '+ ' (không đụng '* ' emphasis)
+    s = s.replace("**", "").replace("__", "")  # in đậm
+    s = _RE_MD_UNESCAPE.sub(r"\1", s)       # bỏ backslash-escape của markitdown
+    s = re.sub(r"(?<!\w)[*_](?=\S)", "", s)  # emphasis mở
+    s = re.sub(r"(?<=\S)[*_](?!\w)", "", s)  # emphasis đóng
+    return s.strip()
 
 
 @dataclass
@@ -67,7 +83,7 @@ def extract_clauses(markdown: str, doc_slug: str) -> list[Clause]:
         return c
 
     for raw in markdown.splitlines():
-        line = _norm(raw)
+        line = _strip_md(_norm(raw))
         if not line:
             continue
         m = _RE_ARTICLE.match(line)
