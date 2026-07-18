@@ -1,15 +1,40 @@
-# TODO: Advanced RAG Banking (VAIC 2026)
+# TODO: VistaAI — Compliance Gap Detection (VAIC 2026)
 
-Nguồn: `specs/SPEC.md` + `tasks/plan.md`. Task xếp theo **phụ thuộc**, không theo độ quan trọng.
+Nguồn: `specs/SPEC.md` (§0 trục v2) + `tasks/plan.md`. Task xếp theo **phụ thuộc**.
 Ký hiệu: **[P0]** bắt buộc · **[P1]** hoàn thiện · **[P2]** đánh bóng · Track **A**/**B**/**C**.
 Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
+
+## ⭐ TRỤC v2 — Gap Detection khép kín (đọc trước tiên)
+
+Lõi mới = quy trình **khép kín 3 bước**: **phát hiện điểm lệch** (thông tư mới ↔ `raw_data`) → **đề xuất sửa** (văn bản điều khoản sửa sẵn) → **kiểm tra lại** (upload bản sửa → trạng thái từng điểm lệch). **Graph là màn chính. Bỏ chatbot.** Phần lớn task cũ **tái dùng**; dưới đây là phần **đổi + mới**:
+
+**Task ĐỔI (giữ ID, đổi nội dung/điểm nhấn):**
+- **T13 → dùng `raw_data`**: bỏ hero tự chế; **ingest 3 PDF SHB thật** + soạn 1–2 **thông tư mới** cố tình lệch để test.
+- **T14 [B] Conflict Detector → Gap Classifier**: so clause thông-tư ↔ clause nội-bộ, phân loại CONTRADICTION/MISSING/STALE_REF + severity + `gap_id`.
+- **T15/T19 [C] Benchmark → Gap metrics**: **Precision/Recall/F1 phát hiện điểm lệch** vs baseline RAG.
+- **T16 [C] Graph → MÀN CHÍNH**: cạnh **GAP** clause nội-bộ ↔ clause thông-tư, màu theo loại/severity/**trạng thái** (OPEN/RESOLVED/NEW).
+- **T8b/C5b Chatbot → BỎ** khỏi phạm vi (giữ code cũ, không phát triển, không tính demo/benchmark).
+
+**Task MỚI (G-series):**
+- **G1 [P0][B] Gap Classifier core** — LLM structured so 1 clause thông-tư với clause nội-bộ (đã resolve hiệu lực) → `{gap_id, gap_type, severity, new_value, internal_value, reason, citations}` (SPEC §0.4). Fixtures. Files: `clause_layer/clause_layer/gap.py`, `tests/test_gap.py`.
+- **G2 [P0][B] POST /analyze** — nhận thông tư mới → tách clause → mỗi clause: retrieval nội bộ + resolver + G1 → danh sách gap xếp severity + `analysis_id`. Files: `main.py`, `analyze.py`.
+- **G6 [P0][B] Remediation Generator** — LLM viết lại **văn bản điều khoản nội bộ** cho khớp thông tư → `remediation_text` mỗi gap (AC-G5). Files: `clause_layer/clause_layer/remediation.py`, `tests/test_remediation.py`.
+- **G7 [P0][B] POST /recheck + gap status tracking** — upload bản nội bộ đã sửa + `analysis_id` → chạy lại, đối chiếu theo `gap_id`, cập nhật OPEN/RESOLVED/NEW (AC-G6). Files: `main.py`, `recheck.py`, lưu trạng thái gap.
+- **G3 [P0][C] Gap Graph UI** (MÀN CHÍNH) — nạp thông tư mới → điểm lệch hiện **trên graph** (cạnh GAP, màu theo loại/severity/trạng thái); click cạnh → panel: nội bộ vs thông-tư side-by-side + `remediation_text` (copy được) + trích dẫn. Nút upload bản sửa → gọi /recheck → graph đổi màu trạng thái. Files: `ui/src/GapGraph.tsx`, `ui/src/GapPanel.tsx`, mock `ui/src/mocks/{analyze,recheck}.json`.
+- **G4 [P0][A/C] Gold điểm lệch** — với 1 thông-tư test + `raw_data`, chuyên gia gắn nhãn tập điểm lệch đúng → `benchmark/gaps.yaml` cho P/R/F1.
+- **G5 [P0][A] Ingest raw_data + clause-aligned chunking** — parse 3 PDF SHB thật; **Clause Extractor xuất Markdown heading-per-clause** + đặt SAG `document_chunk_mode=heading_strict` (đã verify khả thi, SPEC §0.9) → chunk trùng ranh giới clause, `source_chunk_id ↔ clause_key` 1-1 (gộp sub-chunk nếu Khoản vượt `max_tokens`). Files: `SAG/.env` (chunk_mode), `clause_layer/clause_layer/extract/{clause,chunking}.py`, `ingest_hooks.py`.
+
+**Bản đồ tái dùng vs đổi:** xem `SPEC.md §0.5`. Effective Version Resolver (T6), Clause Extractor (T3), cross-reference (T9), schema (T2), read endpoints (T7b) — **giữ nguyên**, phục vụ Gap Detection. `/ask` chatbot (T7) — **đóng băng**.
+
+---
+
 
 ## Phân công theo track (index)
 
 
 | Track                     | Người phụ trách | Task                                       |
 | ------------------------- | --------------- | ------------------------------------------ |
-| **A — Data & Extraction** | (tên)           | T3, T4, T9, T11, T13                       |
+| **A — Data & Extraction** | (tên)           | T3, T4, T4b, T4c, T9, T11, T13, T13b, T18b |
 | **B — Versioning Core**   | (tên)           | T0, T1, T2, T5, T6, T7, T7b, T7c, T10, T12, T14, T17 |
 | **C — Demo & Benchmark**  | (tên)           | T8, T15, T16, T18, T19, T20, T21, T22      |
 
@@ -19,7 +44,7 @@ Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
 ## Ngày 1 — Nền tảng end-to-end
 
 - **T0 [P0][B] Khởi tạo repo VistaAI**
-  - Acceptance: `git init`, remote `origin` = [https://github.com/rablyubvi/VistaAI.git](https://github.com/rablyubvi/VistaAI.git); `.gitignore` chứa `.env`, `.venv`, `node_modules`, `SAG/`(hoặc submodule); `.env.example` có `ANTHROPIC_API_KEY=`; push commit đầu (TOPIC.md + specs + tasks).
+  - Acceptance: `git init`, remote `origin` = [https://github.com/rablyubvi/VistaAI.git](https://github.com/rablyubvi/VistaAI.git); `.gitignore` chứa `.env`, `.venv`, `node_modules`, `SAG/`(hoặc submodule); `.env.example` có `FPT_API_KEY=` + `FPT_MODEL=`; push commit đầu (TOPIC.md + specs + tasks).
   - Verify: `git remote -v` đúng; `git push` thành công; `.env` KHÔNG bị track.
   - Files: `.gitignore`, `.env.example`, `README.md` (skeleton)
 - **T1 [P0][B] Dựng lại SAG trên Postgres/pgvector**
@@ -38,6 +63,14 @@ Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
   - Acceptance: doc gốc + doc sửa đổi có `effective_from` tường minh, cùng target `clause_key`.
   - Verify: ingest → có 2 version cho 1 clause.
   - Files: `data/hero/doc1_original.md`, `data/hero/doc2_amend.md`
+- **T4b [P0][A] SAG ingest tiếng Việt** (map: A3)
+  - Acceptance: cấu hình SAG parse/embedding tiếng Việt (SAG mặc định `en`); ingest hero không lỗi; chunk trả về có `source_chunk_id` để nối clause↔chunk.
+  - Verify: search SAG 1 câu tiếng Việt trả chunk đúng; Clause Extractor map được chunk→clause.
+  - Files: `SAG/.env`, `clause_layer/clause_layer/extract/ingest_hooks.py` · ⚠️ rủi ro cao
+- **T4c [P0][A] Effective-date Extractor (regex + LLM)** (map: A7)
+  - Acceptance: trích `effective_from` từ "có hiệu lực từ…/kể từ…" → ISO; thiếu → `null` (B đặt PENDING).
+  - Verify: `pytest tests/test_effective_date.py` các mẫu ngày.
+  - Files: `clause_layer/clause_layer/extract/dates.py`, `tests/test_effective_date.py`
 - **T5 [P0][B] Versioning transaction (AMEND)**
   - Acceptance: áp amendment → đóng version cũ (`effective_to`, `SUPERSEDED`) + tạo version mới `ACTIVE`, ghi quan hệ `AMENDS`/`SUPERSEDES`, tất cả trong 1 transaction; rollback nếu lỗi.
   - Verify: test khớp bảng kết quả §10.2 (5 ngày→SUPERSEDED, 3 ngày→ACTIVE).
@@ -85,6 +118,10 @@ Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
   - Acceptance: đủ 4-6 văn bản cho cả 4 nhóm benchmark; 1 cặp cố tình mâu thuẫn (5 ngày vs 3 ngày).
   - Verify: ingest toàn bộ không lỗi; graph hiện đủ quan hệ.
   - Files: `data/hero/*.md`
+- **T13b [P0][A] Golden fixtures đủ 4 nhóm** (map: A8) — ranh giới A↔B
+  - Acceptance: mỗi nhóm ≥1 cặp `*.input.txt`/`*.expected.json` (clause/reference/amendment/partial) theo `extraction-contract.md`; B versioning test đọc được `expected.json`.
+  - Verify: `pytest` cả A (extractor) và B (versioning) xanh trên fixtures.
+  - Files: `clause_layer/tests/fixtures/extract/*`
 - **T14 [P1][B] Conflict Detector (AC-05)**
   - Acceptance: SAG tìm clause cùng chủ đề → Claude so sánh → `{conflict, clause_a, clause_b, reason}`; chatbot hiện cảnh báo + 2 nguồn. Chỉ cảnh báo, không phán quyết.
   - Verify: `tests/test_conflict.py` phát hiện đúng cặp mâu thuẫn, không báo nhầm cặp không mâu thuẫn.
@@ -108,8 +145,12 @@ Nhãn mỗi task: `[ưu-tiên][track]`, vd `T6 [P0][B]` = P0, track B.
   - Acceptance: hiện thứ tự version, `effective_from/to`, status, văn bản gây thay đổi; click mở nội dung từng version.
   - Verify: timeline của clause hero khớp bảng §10.2.
   - Files: `ui/src/Timeline.tsx`, `main.py` (`GET /timeline/{clause_key}`)
+- **T18b [P1][A] Rà chất lượng extraction + sửa case sai** (map: A10)
+  - Acceptance: chạy extractor trên toàn hero, không còn clause tách sai cấu trúc; op nhận diện đúng; tinh chỉnh prompt/regex.
+  - Verify: review tay + golden fixtures xanh.
+  - Files: `clause_layer/clause_layer/extract/*`
 - **T19 [P0][C] Benchmark final + phân tích**
-  - Acceptance: ~24-40 câu, gold answers freeze; báo cáo có biểu đồ + đoạn "vì sao SAG-extended thắng".
+  - Acceptance: ~24-40 câu, gold answers freeze (cùng A); báo cáo có biểu đồ + đoạn "vì sao SAG-extended thắng".
   - Verify: `reports/benchmark.md` final; SAG-extended thắng ≥5/6 chỉ số.
   - Files: `benchmark/questions.yaml`, `reports/benchmark.md`
 - **T20 [P0][C] README reproducible + push repo**

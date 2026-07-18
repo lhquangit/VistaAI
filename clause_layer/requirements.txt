@@ -1,0 +1,8 @@
+openai>=1.40
+python-dotenv>=1.0
+numpy>=1.26
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+markitdown[pdf]>=0.1.6
+pytest>=8.0

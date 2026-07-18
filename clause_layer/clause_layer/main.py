@@ -1,0 +1,136 @@
+"""G2 — FastAPI clause_layer: POST /analyze (phát hiện điểm lệch thông tư ↔ nội bộ).
+
+Khởi động: index toàn bộ điều khoản nội bộ SHB (raw_data/shb) vào ClauseStore.
+/analyze: nhận thông tư mới (upload file, hoặc dùng mẫu mặc định) → gaps (api-contract §3c).
+"""
+from __future__ import annotations
+
+import tempfile
+import uuid
+from collections import Counter
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, File, Form, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+
+from .analyze import analyze
+from .extract.clause import Clause, extract_clauses
+from .gap import Gap
+from .parse import parse_document
+from .store import ClauseStore
+
+ROOT = Path(__file__).resolve().parents[2]  # vaic-2026/
+SHB_DIR = ROOT / "raw_data" / "shb"
+DEFAULT_NEW_REG = ROOT / "data" / "new_regulations" / "tt-mau-2026.md"
+
+# Đăng ký tài liệu nội bộ: file → (doc_slug, tên hiển thị)
+INTERNAL_DOCS = [
+    ("Quy-định-về-tiền-gửi-có-kỳ-hạn-dành-cho-KHTC-tại-SHB.pdf", "SHB-TGKH", "Quy định tiền gửi có kỳ hạn KHTC tại SHB"),
+    ("Quy-định-về-tiền-gửi-có-kỳ-hạn-dành-cho-KHTC-trên-Ngân-hàng-điện-tử.pdf", "SHB-TGKH-NHDT", "Quy định tiền gửi có kỳ hạn KHTC trên Ngân hàng điện tử"),
+    ("BAN-DIEU-KIEN-DIEU-KHOAN-MO-VA-SU-DUNG-DICH-VU-TKTT-TAI-SHB-1.pdf", "SHB-TKTT", "Điều kiện mở và sử dụng dịch vụ TKTT tại SHB"),
+]
+
+DOC_NAME: dict[str, str] = {}   # doc_slug → tên hiển thị
+CLAUSE_DOC: dict[str, str] = {}  # clause_key → doc_slug
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    store = ClauseStore()
+    all_clauses: list[Clause] = []
+    for fname, slug, name in INTERNAL_DOCS:
+        path = SHB_DIR / fname
+        if not path.exists():
+            continue
+        DOC_NAME[slug] = name
+        clauses = extract_clauses(parse_document(path), slug)
+        for c in clauses:
+            CLAUSE_DOC[c.clause_key] = slug
+        all_clauses += clauses
+    store.index(all_clauses)
+    app.state.store = store
+    app.state.clauses = all_clauses          # giữ để phục vụ GET /clauses
+    print(f"[startup] indexed {len(store._keys)} clause nội bộ từ {len(DOC_NAME)} tài liệu")
+    yield
+
+
+app = FastAPI(title="VistaAI clause_layer", lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+def _doc_of(clause_key: str | None) -> str | None:
+    if not clause_key:
+        return None
+    return DOC_NAME.get(CLAUSE_DOC.get(clause_key, ""), "Nội bộ SHB")
+
+
+def _serialize(g: Gap, new_doc: str) -> dict:
+    cits = []
+    if g.internal_clause_key:
+        cits.append({"side": "internal", "document": _doc_of(g.internal_clause_key),
+                     "clause_key": g.internal_clause_key})
+    cits.append({"side": "new_regulation", "document": new_doc, "clause_key": g.new_reg_clause_key})
+    return {
+        "gap_id": g.gap_id, "gap_type": g.gap_type, "severity": g.severity, "status": g.status,
+        "new_reg_clause_key": g.new_reg_clause_key, "internal_clause_key": g.internal_clause_key,
+        "new_value": g.new_value, "internal_value": g.internal_value,
+        "reason": g.reason, "remediation_text": g.remediation_text,
+        "needs_review": g.needs_review, "citations": cits,
+    }
+
+
+@app.post("/analyze")
+async def analyze_endpoint(
+    file: UploadFile | None = File(default=None),
+    document_code: str = Form(default="Thông tư mẫu 2026"),
+):
+    # nguồn thông tư mới: file upload hoặc mẫu mặc định
+    if file is not None:
+        suffix = Path(file.filename or "reg.pdf").suffix or ".pdf"
+        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
+            tmp.write(await file.read())
+            src = tmp.name
+    else:
+        src = str(DEFAULT_NEW_REG)
+
+    new_slug = "".join(ch if ch.isalnum() else "-" for ch in document_code.upper())[:24].strip("-") or "TT-MOI"
+    parsed_text = parse_document(src)
+    new_clauses = extract_clauses(parsed_text, new_slug)
+    analyzable = [c for c in new_clauses if c.content.strip() and c.level != "article"]
+    gaps = analyze(new_clauses, app.state.store, limit=20)
+
+    sev = Counter(g.severity for g in gaps)
+    return {
+        "new_document": document_code,
+        "analysis_id": f"an-{uuid.uuid4().hex[:12]}",
+        "parsed_chars": len(parsed_text),
+        "new_clauses_parsed": len(new_clauses),
+        "new_clauses_analyzed": len(analyzable),
+        "internal_clauses": len(app.state.store._keys),
+        "summary": {"total": len(gaps), "HIGH": sev["HIGH"], "MEDIUM": sev["MEDIUM"], "LOW": sev["LOW"]},
+        "gaps": [_serialize(g, document_code) for g in gaps],
+    }
+
+
+@app.get("/clauses")
+async def clauses_endpoint():
+    """Kho tài liệu gốc: gom điều khoản theo tài liệu nguồn (map clause → document)."""
+    groups: dict[str, dict] = {}
+    for c in app.state.clauses:
+        doc = DOC_NAME.get(c.doc_slug, c.doc_slug)
+        g = groups.setdefault(c.doc_slug, {"doc_slug": c.doc_slug, "document": doc, "clauses": []})
+        g["clauses"].append({
+            "clause_key": c.clause_key, "document": doc, "doc_slug": c.doc_slug,
+            "article_no": c.article_no, "clause_no": c.clause_no, "point_no": c.point_no,
+            "level": c.level, "content": c.content,
+        })
+    docs = list(groups.values())
+    for d in docs:
+        d["clause_count"] = len(d["clauses"])
+    return docs
+
+
+@app.get("/health")
+async def health():
+    return {"ok": True, "internal_clauses": len(app.state.store._keys)}

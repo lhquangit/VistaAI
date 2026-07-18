@@ -2,14 +2,17 @@
 // USE_MOCK=true  -> đọc src/mocks/*.json (không cần backend, dùng khi B/A chưa xong)
 // USE_MOCK=false -> gọi /api/* (Vite proxy -> http://localhost:8100)
 
-import type { AskResponse, ClauseSummary, GraphData, IngestResult, TimelineEntry } from "./types";
+import type { AskResponse, ClauseSummary, GapAnalysis, GraphData, IngestResult, InternalDoc, TimelineEntry } from "./types";
 
+import documentsMock from "./mocks/documents.json";
 import clausesMock from "./mocks/clauses.json";
 import graphMock from "./mocks/graph.json";
 import timelineMock from "./mocks/timeline.json";
 import askExtendedMock from "./mocks/ask.json";
 import askStandardMock from "./mocks/ask_standard.json";
 import ingestMock from "./mocks/ingest.json";
+import analyzeMock from "./mocks/analyze.json";
+import recheckMock from "./mocks/recheck.json";
 
 export const USE_MOCK = (import.meta.env.VITE_USE_MOCK ?? "true") !== "false";
 
@@ -23,6 +26,12 @@ export async function getClauses(document?: string): Promise<ClauseSummary[]> {
   if (USE_MOCK) return clausesMock as ClauseSummary[];
   const q = document ? `?document=${encodeURIComponent(document)}` : "";
   return real<ClauseSummary[]>(`/clauses${q}`);
+}
+
+// Kho tài liệu gốc nội bộ (nhóm theo tài liệu)
+export async function getInternalDocs(): Promise<InternalDoc[]> {
+  if (USE_MOCK) return documentsMock as InternalDoc[];
+  return real<InternalDoc[]>(`/clauses`);
 }
 
 export async function getGraph(clauseKey?: string): Promise<GraphData> {
@@ -68,4 +77,32 @@ export async function ingest(
   const res = await fetch(`/api/ingest`, { method: "POST", body: form });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
   return res.json() as Promise<IngestResult>;
+}
+
+// ---- Gap Detection (trục v2) ----
+export async function analyze(file: File | null, documentCode: string): Promise<GapAnalysis> {
+  if (USE_MOCK) {
+    await new Promise((r) => setTimeout(r, 900));
+    return analyzeMock as GapAnalysis;
+  }
+  const form = new FormData();
+  if (file) form.append("file", file);
+  form.append("document_code", documentCode);
+  const res = await fetch(`/api/analyze`, { method: "POST", body: form });
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return res.json() as Promise<GapAnalysis>;
+}
+
+export async function recheck(analysisId: string, file: File | null, documentCode: string): Promise<GapAnalysis> {
+  if (USE_MOCK) {
+    await new Promise((r) => setTimeout(r, 900));
+    return recheckMock as GapAnalysis;
+  }
+  const form = new FormData();
+  if (file) form.append("file", file);
+  form.append("analysis_id", analysisId);
+  form.append("document_code", documentCode);
+  const res = await fetch(`/api/recheck`, { method: "POST", body: form });
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return res.json() as Promise<GapAnalysis>;
 }

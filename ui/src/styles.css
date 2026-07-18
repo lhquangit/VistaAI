@@ -78,6 +78,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   border-color: #38bdf83a;
 }
 .nav-item .ic { width: 18px; text-align: center; opacity: .9; }
+.nav-item.wip { opacity: .5; cursor: not-allowed; }
+.nav-item.wip:hover { background: transparent; color: var(--text-dim); }
+.wip-tag { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px;
+  color: var(--warn); background: #fbbf2418; border: 1px solid #fbbf2433;
+  padding: 1px 6px; border-radius: var(--r-pill); white-space: nowrap; }
 .sidebar-foot { margin-top: auto; font-size: 11px; color: var(--muted); padding: 8px; }
 .badge-mock { display: inline-flex; align-items: center; gap: 6px;
   background: #fbbf2418; color: var(--warn); border: 1px solid #fbbf2433;

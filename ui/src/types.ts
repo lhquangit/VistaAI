@@ -26,6 +26,25 @@ export interface ClauseSummary {
   versions: VersionSummary[];
 }
 
+// Kho tài liệu gốc nội bộ (GET /clauses)
+export interface InternalClause {
+  clause_key: string;
+  document: string;
+  doc_slug: string;
+  article_no: string | null;
+  clause_no: string | null;
+  point_no: string | null;
+  level: string;
+  content: string;
+}
+
+export interface InternalDoc {
+  doc_slug: string;
+  document: string;
+  clause_count: number;
+  clauses: InternalClause[];
+}
+
 export interface Citation {
   document: string;
   clause_key: string;
@@ -119,4 +138,41 @@ export interface IngestResult {
   clauses_extracted: ExtractedClause[];
   operations: IngestOperation[];
   issues: IngestIssue[];
+}
+
+// ---- Gap Detection (trục v2) ----
+export type GapType = "CONTRADICTION" | "MISSING" | "STALE_REF";
+export type Severity = "HIGH" | "MEDIUM" | "LOW";
+export type GapStatus = "OPEN" | "RESOLVED" | "NEW";
+
+export interface GapCitation {
+  side: "internal" | "new_regulation";
+  document: string;
+  clause_key: string;
+  version_no?: number;
+}
+
+export interface Gap {
+  gap_id: string;
+  gap_type: GapType;
+  severity: Severity;
+  status: GapStatus;
+  new_reg_clause_key: string;
+  internal_clause_key: string | null;
+  new_value: string | null;
+  internal_value: string | null;
+  reason: string;
+  remediation_text: string;
+  citations: GapCitation[];
+}
+
+export interface GapAnalysis {
+  new_document: string;
+  analysis_id: string;
+  summary: Record<string, number>;
+  gaps: Gap[];
+  parsed_chars?: number;
+  new_clauses_parsed?: number;
+  new_clauses_analyzed?: number;
+  internal_clauses?: number;
 }

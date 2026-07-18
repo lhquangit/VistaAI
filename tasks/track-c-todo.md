@@ -209,6 +209,17 @@ C0 Hợp đồng API (chốt với B)   ← LÀM ĐẦU TIÊN, unblock mọi th�
 | Benchmark không thấy chênh lệch | Med | Phối hợp A soạn câu hỏi *cố tình* dính bẫy version; kiểm tra effective-version trước |
 | Hết giờ ngày 3 | High | C9 (polish) bỏ được; C10 (slide) không bao giờ bỏ; C6/C7 (benchmark) là ưu tiên #1 |
 
+## G3 — Gap Graph UI (trục v2, MÀN CHÍNH) ✅ DONE (mock)
+**Status:** ✅ `GapGraph.tsx` là tab chính "Điểm lệch". Luồng 3 bước chạy trên mock:
+- ① **Phân tích thông tư mới** → `analyze` → điểm lệch hiện trên graph (cạnh nối clause thông-tư ↔ clause nội-bộ; màu theo severity; nhãn trạng thái).
+- Click cạnh → panel: badge loại/severity/trạng thái · **nội bộ vs thông tư side-by-side** · **đề xuất sửa** (nút Copy) · trích dẫn 2 phía.
+- ③ **Upload bản đã sửa → kiểm tra lại** → `recheck` → cạnh đổi màu/nét: RESOLVED (xanh đứt), OPEN (còn), NEW (mới); chip summary cập nhật.
+- MISSING → node nội bộ "(chưa có)" nét đứt xám.
+- Chatbot đã gỡ khỏi nav (giữ `Chat.tsx` đóng băng).
+**Verify:** ✅ `npm run build` (tsc+vite) + dev HTTP 200.
+**Files:** `ui/src/GapGraph.tsx`, `ui/src/App.tsx`, `ui/src/api.ts`, `ui/src/types.ts`, `ui/src/mocks/{analyze,recheck}.json`.
+**Còn lại (live):** cắm `POST /analyze` + `/recheck` của B (G2/G7).
+
 ## Quyết định đã chốt
 - **Baseline benchmark = Cách A:** gọi `POST /ask` với `mode: "standard" | "extended"`, chung một bộ sinh answer (chi tiết ở `docs/api-contract.md`). Track C KHÔNG gọi thẳng SAG.
 
